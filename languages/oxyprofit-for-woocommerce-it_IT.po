@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: OxyProfit – Real Profit for WooCommerce 0.2.0\n"
+"Project-Id-Version: OxyProfit – Real Profit for WooCommerce 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oxyprofit-for-woocommerce\n"
 "Language: it_IT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T16:43:12+01:00\n"
+"POT-Creation-Date: 2026-12-25T17:51:05+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: it_IT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -39,63 +39,361 @@ msgstr ""
 msgid "https://oxysoft.it/"
 msgstr ""
 
-#: oxyprofit-for-woocommerce.php:129
+#: oxyprofit-for-woocommerce.php:143
 msgid "OxyProfit for WooCommerce needs PHP 8.1 or later and WooCommerce 9.0 or later."
 msgstr "OxyProfit for WooCommerce ha bisogno di PHP 8.1 o successivo e WooCommerce 9.0 o successivo."
 
-#: oxyprofit-for-woocommerce.php:130
+#: oxyprofit-for-woocommerce.php:144
 msgid "OxyProfit for WooCommerce needs WooCommerce to be installed and active."
 msgstr "OxyProfit for WooCommerce ha bisogno che WooCommerce sia installato e attivo."
 
-#: src/Admin/Costs.php:88
-#: src/Admin/Costs.php:89
-#: src/Admin/Costs.php:111
+#: src/Admin/CostRules.php:88
+#: src/Admin/Costs.php:107
+msgid "You are not allowed to see costs."
+msgstr "Non hai il permesso di vedere i costi."
+
+#: src/Admin/CostRules.php:98
+msgid "What an order costs besides the goods: the fee of the payment method, what the courier charges you, a marketplace commission. Each rule is a percentage, a fixed amount, or both."
+msgstr "Quello che un ordine costa oltre alla merce: la commissione del metodo di pagamento, quanto ti chiede il corriere, la provvigione di un marketplace. Ogni regola è una percentuale, un importo fisso, o entrambi."
+
+#: src/Admin/CostRules.php:126
+msgid "No rule yet, so no payment fee and no shipping cost is being taken off the profit of your orders."
+msgstr "Non c’è ancora nessuna regola: dal profitto degli ordini non viene tolta nessuna commissione di pagamento e nessun costo di spedizione."
+
+#: src/Admin/CostRules.php:136
+msgid "Rule"
+msgstr "Regola"
+
+#: src/Admin/CostRules.php:137
+msgid "Cost"
+msgstr "Costo"
+
+#: src/Admin/CostRules.php:138
+msgid "When"
+msgstr "Quando"
+
+#: src/Admin/CostRules.php:139
+#: src/Admin/Reports.php:255
+msgid "Status"
+msgstr "Stato"
+
+#: src/Admin/CostRules.php:142
+msgid "Actions"
+msgstr "Azioni"
+
+#: src/Admin/CostRules.php:160
+msgid "on top of the others"
+msgstr "si aggiunge alle altre"
+
+#: src/Admin/CostRules.php:169
+msgid "on"
+msgstr "attiva"
+
+#: src/Admin/CostRules.php:170
+msgid "off"
+msgstr "spenta"
+
+#: src/Admin/CostRules.php:184
+msgid "When several rules of the same kind fit an order, only the most specific one is used, unless a rule is marked to be added on top."
+msgstr "Se a un ordine si adattano più regole dello stesso tipo, si usa solo la più specifica, a meno che una regola non sia segnata come da aggiungere alle altre."
+
+#: src/Admin/CostRules.php:203
+msgid "Edit"
+msgstr "Modifica"
+
+#: src/Admin/CostRules.php:209
+msgid "Turn off"
+msgstr "Spegni"
+
+#: src/Admin/CostRules.php:209
+msgid "Turn on"
+msgstr "Attiva"
+
+#: src/Admin/CostRules.php:216
+msgid "Delete"
+msgstr "Elimina"
+
+#: src/Admin/CostRules.php:217
+msgid "Delete this rule? Orders already counted keep the cost it gave them."
+msgstr "Eliminare questa regola? Gli ordini già contati conservano il costo che ha dato loro."
+
+#: src/Admin/CostRules.php:258
+msgid "Edit the rule"
+msgstr "Modifica la regola"
+
+#: src/Admin/CostRules.php:259
+msgid "Add a rule"
+msgstr "Aggiungi una regola"
+
+#: src/Admin/CostRules.php:271
+msgid "What it is"
+msgstr "Che cos’è"
+
+#: src/Admin/CostRules.php:275
+msgid "Name"
+msgstr "Nome"
+
+#: src/Admin/CostRules.php:279
+msgid "Card payments"
+msgstr "Pagamenti con carta"
+
+#: src/Admin/CostRules.php:281
+msgid "For you, to recognise it. Left empty, the kind of cost is used."
+msgstr "Serve a te per riconoscerla. Se lo lasci vuoto si usa il tipo di costo."
+
+#: src/Admin/CostRules.php:283
+msgid "Percentage"
+msgstr "Percentuale"
+
+#: src/Admin/CostRules.php:290
+msgid "Fixed amount per order"
+msgstr "Importo fisso per ordine"
+
+#: src/Admin/CostRules.php:296
+msgid "Fill in one of the two, or both: they are added together."
+msgstr "Compila uno dei due campi, o entrambi: si sommano."
+
+#: src/Admin/CostRules.php:298
+msgid "The percentage is taken on"
+msgstr "La percentuale si calcola su"
+
+#: src/Admin/CostRules.php:300
+msgid "Payment providers charge on the whole payment, VAT included."
+msgstr "I servizi di pagamento calcolano la commissione su tutto l’importo pagato, IVA compresa."
+
+#: src/Admin/CostRules.php:302
+msgid "Payment method"
+msgstr "Metodo di pagamento"
+
+#: src/Admin/CostRules.php:306
+msgid "Shipping method"
+msgstr "Metodo di spedizione"
+
+#: src/Admin/CostRules.php:308
+msgid "A shipping cost never applies to an order that ships nothing."
+msgstr "Un costo di spedizione non si applica mai a un ordine che non spedisce niente."
+
+#: src/Admin/CostRules.php:310
+msgid "Billing country"
+msgstr "Paese di fatturazione"
+
+#: src/Admin/CostRules.php:314
+msgid "Together with others"
+msgstr "Insieme alle altre"
+
+#: src/Admin/CostRules.php:318
+msgid "Add this cost on top of the rule that already applies"
+msgstr "Aggiungi questo costo a quello della regola che già si applica"
+
+#: src/Admin/CostRules.php:326
+msgid "Save the rule"
+msgstr "Salva la regola"
+
+#: src/Admin/CostRules.php:333
+msgid "Cancel"
+msgstr "Annulla"
+
+#: src/Admin/CostRules.php:339
+msgid "It applies to the orders counted from now on. Orders already counted keep the rules they were counted with."
+msgstr "Vale per gli ordini contati da adesso in poi. Quelli già contati conservano le regole con cui sono stati contati."
+
+#: src/Admin/CostRules.php:353
+msgid "Orders already counted"
+msgstr "Ordini già contati"
+
+#: src/Admin/CostRules.php:359
+msgid "Past orders are being recalculated in the background. Reload this page in a moment."
+msgstr "Gli ordini passati si stanno ricalcolando in secondo piano. Ricarica questa pagina fra un momento."
+
+#: src/Admin/CostRules.php:367
+msgid "If a fee was there all along and you are only writing it down now, apply the rules that are on today to past orders too. Their profit will change; the figures they had stay in the ledger."
+msgstr "Se una commissione c’era già e la stai scrivendo solo adesso, applica anche agli ordini passati le regole attive oggi. Il loro profitto cambierà; le cifre che avevano restano nel registro."
+
+#: src/Admin/CostRules.php:376
+msgid "Recalculate the orders from this date with the rules that are on today?"
+msgstr "Ricalcolare gli ordini da questa data con le regole attive oggi?"
+
+#: src/Admin/CostRules.php:384
+msgid "Orders from"
+msgstr "Ordini dal"
+
+#: src/Admin/CostRules.php:389
+msgid "Apply today's rules"
+msgstr "Applica le regole di oggi"
+
+#: src/Admin/CostRules.php:403
+msgid "Rule saved."
+msgstr "Regola salvata."
+
+#: src/Admin/CostRules.php:404
+msgid "Rule turned on."
+msgstr "Regola attivata."
+
+#: src/Admin/CostRules.php:405
+msgid "Rule turned off."
+msgstr "Regola spenta."
+
+#: src/Admin/CostRules.php:406
+msgid "Rule deleted."
+msgstr "Regola eliminata."
+
+#: src/Admin/CostRules.php:407
+msgid "Recalculation started. It runs in the background."
+msgstr "Ricalcolo avviato. Va avanti in secondo piano."
+
+#: src/Admin/CostRules.php:411
+msgid "The percentage must be a number from 0 to 100, with at most two decimals. Nothing was saved."
+msgstr "La percentuale dev’essere un numero da 0 a 100, con due decimali al massimo. Non è stato salvato niente."
+
+#: src/Admin/CostRules.php:412
+msgid "The fixed amount is not a valid amount. Nothing was saved."
+msgstr "L’importo fisso non è un importo valido. Non è stato salvato niente."
+
+#: src/Admin/CostRules.php:413
+msgid "Write a percentage, a fixed amount, or both. Nothing was saved."
+msgstr "Scrivi una percentuale, un importo fisso, o entrambi. Non è stato salvato niente."
+
+#: src/Admin/CostRules.php:414
+msgid "That is not a valid date. Nothing was recalculated."
+msgstr "Non è una data valida. Non è stato ricalcolato niente."
+
+#: src/Admin/CostRules.php:415
+msgid "That rule no longer exists."
+msgstr "Quella regola non esiste più."
+
+#: src/Admin/CostRules.php:416
+msgid "The database refused the change. Nothing was saved."
+msgstr "Il database ha rifiutato la modifica. Non è stato salvato niente."
+
+#: src/Admin/CostRules.php:562
+#: src/Admin/Costs.php:738
+#: src/Admin/Costs.php:823
+msgid "You are not allowed to change costs."
+msgstr "Non hai il permesso di cambiare i costi."
+
+#: src/Admin/CostRules.php:798
+msgid "Any"
+msgstr "Qualsiasi"
+
+#. translators: 1: percentage, 2: what it is taken on.
+#: src/Admin/CostRules.php:813
+#, php-format
+msgid "%1$s%% of %2$s"
+msgstr "%1$s%% su %2$s"
+
+#. translators: %s: number of conditions.
+#: src/Admin/CostRules.php:854
+#, php-format
+msgid "%s more condition"
+msgid_plural "%s more conditions"
+msgstr[0] "%s altra condizione"
+msgstr[1] "altre %s condizioni"
+
+#: src/Admin/CostRules.php:859
+msgid "every order"
+msgstr "tutti gli ordini"
+
+#: src/Admin/CostRules.php:899
+#: src/Admin/OrderProfitMetabox.php:163
+msgid "Payment fee"
+msgstr "Commissione di pagamento"
+
+#: src/Admin/CostRules.php:900
+msgid "Shipping cost"
+msgstr "Costo di spedizione"
+
+#: src/Admin/CostRules.php:901
+#: src/Admin/Costs.php:1179
+#: src/Admin/Dashboard.php:266
+#: src/Admin/OrderProfitMetabox.php:160
+msgid "Packaging"
+msgstr "Imballaggio"
+
+#: src/Admin/CostRules.php:902
+#: src/Admin/Costs.php:1180
+#: src/Admin/Dashboard.php:267
+#: src/Admin/OrderProfitMetabox.php:161
+msgid "Fulfillment"
+msgstr "Logistica"
+
+#: src/Admin/CostRules.php:903
+#: src/Admin/OrderProfitMetabox.php:164
+msgid "Marketplace fee"
+msgstr "Commissione di marketplace"
+
+#: src/Admin/CostRules.php:904
+msgid "Affiliate commission"
+msgstr "Provvigione di affiliazione"
+
+#: src/Admin/CostRules.php:905
+msgid "Other cost"
+msgstr "Altro costo"
+
+#: src/Admin/CostRules.php:916
+msgid "the amount paid, VAT included"
+msgstr "importo pagato, IVA compresa"
+
+#: src/Admin/CostRules.php:917
+msgid "goods and shipping, without VAT"
+msgstr "merce e spedizione, senza IVA"
+
+#: src/Admin/CostRules.php:918
+msgid "the goods after discounts, without VAT"
+msgstr "merce dopo gli sconti, senza IVA"
+
+#: src/Admin/CostRules.php:919
+msgid "the goods before discounts, without VAT"
+msgstr "merce prima degli sconti, senza IVA"
+
+#: src/Admin/Costs.php:90
+#: src/Admin/Costs.php:91
+#: src/Admin/Costs.php:113
 #: src/Admin/OrderProfitMetabox.php:132
 msgid "Costs"
 msgstr "Costi"
 
-#: src/Admin/Costs.php:105
-msgid "You are not allowed to see costs."
-msgstr "Non hai il permesso di vedere i costi."
-
-#: src/Admin/Costs.php:153
+#: src/Admin/Costs.php:164
 msgid "Product costs"
 msgstr "Costi dei prodotti"
 
-#: src/Admin/Costs.php:154
+#: src/Admin/Costs.php:167
+msgid "Fees and shipping"
+msgstr "Commissioni e spedizioni"
+
+#: src/Admin/Costs.php:170
 msgid "Import and export"
 msgstr "Importazione ed esportazione"
 
-#: src/Admin/Costs.php:177
+#: src/Admin/Costs.php:192
 msgid "History"
 msgstr "Storico"
 
-#: src/Admin/Costs.php:205
+#: src/Admin/Costs.php:220
 msgid "No product matches this filter."
 msgstr "Nessun prodotto corrisponde a questo filtro."
 
-#: src/Admin/Costs.php:223
-#: src/Admin/Costs.php:592
+#: src/Admin/Costs.php:238
+#: src/Admin/Costs.php:607
 #: src/Admin/Dashboard.php:336
 #: src/Admin/Reports.php:319
 msgid "Product"
 msgstr "Prodotto"
 
-#: src/Admin/Costs.php:224
+#: src/Admin/Costs.php:239
 msgid "SKU"
 msgstr "SKU"
 
-#: src/Admin/Costs.php:225
+#: src/Admin/Costs.php:240
 msgid "Price"
 msgstr "Prezzo"
 
-#: src/Admin/Costs.php:226
-#: src/Admin/Costs.php:313
-#: src/Admin/Costs.php:682
+#: src/Admin/Costs.php:241
+#: src/Admin/Costs.php:328
+#: src/Admin/Costs.php:697
 msgid "Unit cost"
 msgstr "Costo unitario"
 
-#: src/Admin/Costs.php:227
+#: src/Admin/Costs.php:242
 #: src/Admin/Dashboard.php:152
 #: src/Admin/Dashboard.php:338
 #: src/Admin/OrderProfitMetabox.php:217
@@ -106,234 +404,229 @@ msgstr "Costo unitario"
 msgid "Margin"
 msgstr "Margine"
 
-#: src/Admin/Costs.php:228
+#: src/Admin/Costs.php:243
 msgid "In force since"
 msgstr "In vigore dal"
 
-#: src/Admin/Costs.php:241
+#: src/Admin/Costs.php:256
 msgid "Changes take effect from"
 msgstr "Le modifiche valgono dal"
 
-#: src/Admin/Costs.php:249
+#: src/Admin/Costs.php:264
 msgid "Save costs"
 msgstr "Salva i costi"
 
-#: src/Admin/Costs.php:253
+#: src/Admin/Costs.php:268
 msgid "Empty fields are left alone. A new cost never changes an order that has already been counted."
 msgstr "I campi vuoti si lasciano stare. Un costo nuovo non cambia mai un ordine già conteggiato."
 
-#: src/Admin/Costs.php:324
+#: src/Admin/Costs.php:339
 msgid "No cost of its own, so the parent product's cost applies."
 msgstr "Non ha un costo suo, quindi vale il costo del prodotto padre."
 
-#: src/Admin/Costs.php:325
+#: src/Admin/Costs.php:340
 msgid "inherited"
 msgstr "ereditato"
 
-#: src/Admin/Costs.php:330
+#: src/Admin/Costs.php:345
 msgid "No cost recorded: orders for this product report an upper bound, not a profit."
 msgstr "Nessun costo registrato: per questo prodotto gli ordini riportano una stima per eccesso, non un profitto."
 
-#: src/Admin/Costs.php:359
+#: src/Admin/Costs.php:374
 msgid "Name or SKU"
 msgstr "Nome o SKU"
 
-#: src/Admin/Costs.php:376
+#: src/Admin/Costs.php:391
 msgid "All products"
 msgstr "Tutti i prodotti"
 
-#: src/Admin/Costs.php:377
+#: src/Admin/Costs.php:392
 msgid "Without a cost"
 msgstr "Senza costo"
 
-#: src/Admin/Costs.php:378
+#: src/Admin/Costs.php:393
 msgid "With a cost"
 msgstr "Con un costo"
 
-#: src/Admin/Costs.php:396
+#: src/Admin/Costs.php:411
 msgid "as they were on"
 msgstr "come erano il"
 
-#: src/Admin/Costs.php:400
+#: src/Admin/Costs.php:415
 msgid "Filter"
 msgstr "Filtra"
 
 #. translators: %s: number of products.
-#: src/Admin/Costs.php:410
+#: src/Admin/Costs.php:425
 #, php-format
 msgid "%s product has no cost recorded, so its orders report an upper bound rather than a profit."
 msgid_plural "%s products have no cost recorded, so their orders report an upper bound rather than a profit."
 msgstr[0] "%s prodotto non ha nessun costo registrato, quindi i suoi ordini riportano una stima per eccesso invece di un profitto."
 msgstr[1] "%s prodotti non hanno nessun costo registrato, quindi i loro ordini riportano una stima per eccesso invece di un profitto."
 
-#: src/Admin/Costs.php:428
+#: src/Admin/Costs.php:443
 msgid "Show them"
 msgstr "Mostrali"
 
-#: src/Admin/Costs.php:445
+#: src/Admin/Costs.php:460
 msgid "Export"
 msgstr "Esporta"
 
-#: src/Admin/Costs.php:447
+#: src/Admin/Costs.php:462
 msgid "The export is the import template: every product and variation, with the cost already recorded where there is one. Fill in the blanks, upload it back."
 msgstr "L'esportazione è il modello per l'importazione: ogni prodotto e ogni variante, col costo già scritto dove c'è. Riempi i vuoti e ricaricalo."
 
-#: src/Admin/Costs.php:457
+#: src/Admin/Costs.php:472
 msgid "Download the cost file"
 msgstr "Scarica il file dei costi"
 
-#: src/Admin/Costs.php:462
+#: src/Admin/Costs.php:477
 msgid "You do not have permission to export data."
 msgstr "Non hai il permesso di esportare i dati."
 
-#: src/Admin/Costs.php:473
+#: src/Admin/Costs.php:488
 msgid "Import"
 msgstr "Importazione"
 
-#: src/Admin/Costs.php:478
+#: src/Admin/Costs.php:493
 msgid "A CSV whose first line names the columns. Accepted columns:"
 msgstr "Un CSV la cui prima riga dà il nome alle colonne. Colonne accettate:"
 
-#: src/Admin/Costs.php:480
+#: src/Admin/Costs.php:495
 msgid "A row needs a sku or a product_id, and a cost."
 msgstr "Una riga ha bisogno di uno sku o di un product_id, e di un costo."
 
-#: src/Admin/Costs.php:481
+#: src/Admin/Costs.php:496
 msgid "Comma, semicolon or tab: whichever the file uses."
 msgstr "Virgola, punto e virgola o tabulazione: quello che usa il file."
 
-#: src/Admin/Costs.php:482
+#: src/Admin/Costs.php:497
 msgid "effective_from is the day the cost starts applying. Left out, it is today. Orders already counted keep the cost they were calculated with."
 msgstr "effective_from è il giorno da cui il costo comincia a valere. Se manca, è oggi. Gli ordini già conteggiati tengono il costo con cui sono stati calcolati."
 
 #. translators: %s: number of rows.
-#: src/Admin/Costs.php:489
+#: src/Admin/Costs.php:504
 #, php-format
 msgid "Up to %s rows per file."
 msgstr "Fino a %s righe per file."
 
-#: src/Admin/Costs.php:505
+#: src/Admin/Costs.php:520
 msgid "Show me what would change, without changing anything"
 msgstr "Mostrami cosa cambierebbe, senza cambiare niente"
 
-#: src/Admin/Costs.php:510
+#: src/Admin/Costs.php:525
 msgid "Upload"
 msgstr "Carica"
 
-#: src/Admin/Costs.php:536
+#: src/Admin/Costs.php:551
 msgid "That result has expired."
 msgstr "Quel risultato è scaduto."
 
-#: src/Admin/Costs.php:548
+#: src/Admin/Costs.php:563
 msgid "What this file would do"
 msgstr "Cosa farebbe questo file"
 
-#: src/Admin/Costs.php:549
+#: src/Admin/Costs.php:564
 msgid "What this file did"
 msgstr "Cosa ha fatto questo file"
 
-#: src/Admin/Costs.php:554
+#: src/Admin/Costs.php:569
 msgid "costs would be set for the first time"
 msgstr "costi verrebbero messi per la prima volta"
 
-#: src/Admin/Costs.php:555
+#: src/Admin/Costs.php:570
 msgid "costs set for the first time"
 msgstr "costi messi per la prima volta"
 
-#: src/Admin/Costs.php:557
+#: src/Admin/Costs.php:572
 msgid "costs would change"
 msgstr "costi cambierebbero"
 
-#: src/Admin/Costs.php:558
+#: src/Admin/Costs.php:573
 msgid "costs changed"
 msgstr "costi cambiati"
 
-#: src/Admin/Costs.php:559
+#: src/Admin/Costs.php:574
 msgid "rows already say what is recorded"
 msgstr "righe dicono già quello che è registrato"
 
-#: src/Admin/Costs.php:560
+#: src/Admin/Costs.php:575
 msgid "rows carry no cost and were left alone"
 msgstr "righe non portano nessun costo e sono state lasciate stare"
 
-#: src/Admin/Costs.php:561
+#: src/Admin/Costs.php:576
 msgid "rows could not be used"
 msgstr "righe non si sono potute usare"
 
-#: src/Admin/Costs.php:583
+#: src/Admin/Costs.php:598
 msgid "Apply these changes"
 msgstr "Applica queste modifiche"
 
-#: src/Admin/Costs.php:584
+#: src/Admin/Costs.php:599
 msgid "The file is held for fifteen minutes."
 msgstr "Il file resta in attesa per quindici minuti."
 
-#: src/Admin/Costs.php:591
+#: src/Admin/Costs.php:606
 msgid "Line"
 msgstr "Riga"
 
-#: src/Admin/Costs.php:593
+#: src/Admin/Costs.php:608
 msgid "Cost type"
 msgstr "Tipo di costo"
 
-#: src/Admin/Costs.php:594
-#: src/Admin/Costs.php:680
+#: src/Admin/Costs.php:609
+#: src/Admin/Costs.php:695
 msgid "From"
 msgstr "Dal"
 
-#: src/Admin/Costs.php:595
+#: src/Admin/Costs.php:610
 msgid "Before"
 msgstr "Prima"
 
-#: src/Admin/Costs.php:596
+#: src/Admin/Costs.php:611
 msgid "After"
 msgstr "Dopo"
 
-#: src/Admin/Costs.php:597
+#: src/Admin/Costs.php:612
 msgid "Outcome"
 msgstr "Esito"
 
-#: src/Admin/Costs.php:626
+#: src/Admin/Costs.php:641
 msgid "Rows that change nothing are counted above but not listed. Every row that could not be used is listed, whatever its position."
 msgstr "Le righe che non cambiano niente sono contate qui sopra ma non elencate. Ogni riga che non si è potuta usare è elencata, in qualunque posizione sia."
 
-#: src/Admin/Costs.php:652
+#: src/Admin/Costs.php:667
 msgid "No product named."
 msgstr "Nessun prodotto indicato."
 
 #. translators: 1: product name, 2: cost type.
-#: src/Admin/Costs.php:664
+#: src/Admin/Costs.php:679
 #, php-format
 msgid "%1$s — %2$s"
 msgstr "%1$s — %2$s"
 
-#: src/Admin/Costs.php:676
+#: src/Admin/Costs.php:691
 msgid "No cost has ever been recorded for this product."
 msgstr "Per questo prodotto non è mai stato registrato nessun costo."
 
-#: src/Admin/Costs.php:681
+#: src/Admin/Costs.php:696
 msgid "Until"
 msgstr "Fino al"
 
-#: src/Admin/Costs.php:683
+#: src/Admin/Costs.php:698
 msgid "Set by"
 msgstr "Messo da"
 
-#: src/Admin/Costs.php:690
+#: src/Admin/Costs.php:705
 msgid "now"
 msgstr "adesso"
 
-#: src/Admin/Costs.php:710
+#: src/Admin/Costs.php:725
 msgid "Back to the list"
 msgstr "Torna all'elenco"
 
-#: src/Admin/Costs.php:723
-#: src/Admin/Costs.php:808
-msgid "You are not allowed to change costs."
-msgstr "Non hai il permesso di cambiare i costi."
-
 #. translators: %s: number of costs.
-#: src/Admin/Costs.php:931
+#: src/Admin/Costs.php:946
 #, php-format
 msgid "%s cost saved."
 msgid_plural "%s costs saved."
@@ -341,42 +634,42 @@ msgstr[0] "%s costo salvato."
 msgstr[1] "%s costi salvati."
 
 #. translators: %s: number of values.
-#: src/Admin/Costs.php:944
+#: src/Admin/Costs.php:959
 #, php-format
 msgid "%s value was not a cost and was left alone."
 msgid_plural "%s values were not costs and were left alone."
 msgstr[0] "%s valore non era un costo ed è stato lasciato stare."
 msgstr[1] "%s valori non erano costi e sono stati lasciati stare."
 
-#: src/Admin/Costs.php:957
+#: src/Admin/Costs.php:972
 msgid "The file did not arrive. Check its size against the server upload limit."
 msgstr "Il file non è arrivato. Controlla la sua dimensione contro il limite di caricamento del server."
 
-#: src/Admin/Costs.php:958
+#: src/Admin/Costs.php:973
 msgid "The file is too large."
 msgstr "Il file è troppo grande."
 
-#: src/Admin/Costs.php:959
+#: src/Admin/Costs.php:974
 msgid "That is not a CSV file."
 msgstr "Quello non è un file CSV."
 
-#: src/Admin/Costs.php:960
+#: src/Admin/Costs.php:975
 msgid "The held file has expired. Upload it again."
 msgstr "Il file in attesa è scaduto. Caricalo di nuovo."
 
-#: src/Admin/Costs.php:1034
+#: src/Admin/Costs.php:1049
 msgid "history"
 msgstr "storico"
 
 #. translators: %s: number of products.
-#: src/Admin/Costs.php:1147
+#: src/Admin/Costs.php:1162
 #, php-format
 msgid "%s product"
 msgid_plural "%s products"
 msgstr[0] "%s prodotto"
 msgstr[1] "%s prodotti"
 
-#: src/Admin/Costs.php:1163
+#: src/Admin/Costs.php:1178
 #: src/Admin/Dashboard.php:264
 #: src/Admin/OrderProfitMetabox.php:159
 #: src/Admin/Reports.php:260
@@ -385,19 +678,7 @@ msgstr[1] "%s prodotti"
 msgid "Cost of goods"
 msgstr "Costo del venduto"
 
-#: src/Admin/Costs.php:1164
-#: src/Admin/Dashboard.php:266
-#: src/Admin/OrderProfitMetabox.php:160
-msgid "Packaging"
-msgstr "Imballaggio"
-
-#: src/Admin/Costs.php:1165
-#: src/Admin/Dashboard.php:267
-#: src/Admin/OrderProfitMetabox.php:161
-msgid "Fulfillment"
-msgstr "Logistica"
-
-#: src/Admin/Costs.php:1166
+#: src/Admin/Costs.php:1181
 msgid "Other"
 msgstr "Altro"
 
@@ -724,14 +1005,6 @@ msgstr "Non ancora calcolato. Il profitto si calcola quando l'ordine arriva a un
 msgid "Shipping"
 msgstr "Spedizione"
 
-#: src/Admin/OrderProfitMetabox.php:163
-msgid "Payment fee"
-msgstr "Commissione di pagamento"
-
-#: src/Admin/OrderProfitMetabox.php:164
-msgid "Marketplace fee"
-msgstr "Commissione di marketplace"
-
 #: src/Admin/OrderProfitMetabox.php:165
 msgid "Affiliate fee"
 msgstr "Commissione di affiliazione"
@@ -806,10 +1079,6 @@ msgstr "Ordine"
 #: src/Admin/Reports.php:453
 msgid "Date"
 msgstr "Data"
-
-#: src/Admin/Reports.php:255
-msgid "Status"
-msgstr "Stato"
 
 #: src/Admin/Reports.php:320
 #: src/Admin/Reports.php:387

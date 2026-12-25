@@ -9,6 +9,16 @@ replacements, resolved into one profit figure per order, product and category.
 Free, and complete on its own. Product page and download:
 [oxywp.com](https://oxywp.com/plugins/oxyprofit-for-woocommerce/).
 
+![The dashboard: what you kept, and where the money went line by line](.wordpress-org/screenshot-1.png)
+
+| Fees and shipping, as rules | Profit order by order |
+|---|---|
+| ![Payment fees and shipping costs](.wordpress-org/screenshot-6.png) | ![Reports, order by order](.wordpress-org/screenshot-2.png) |
+
+Download the installable zip from
+[Releases](https://github.com/MorfeoIT/oxyprofit-for-woocommerce/releases/latest):
+WordPress 6.5+, WooCommerce 9.0+, PHP 8.1+.
+
 ---
 
 ## Principles

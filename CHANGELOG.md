@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.1
+
+- **Fees and shipping have a screen** (Costs → Fees and shipping). The engine had been
+  able to apply fee rules since the first release, and nothing in the plugin could
+  create one. Percentage, fixed amount or both; payment method, shipping method,
+  country; on, off, edit, delete. Changing needs `oxyprofit_edit_costs`, looking needs
+  `oxyprofit_view_costs`.
+- **New fee base, the amount paid** (`amount_paid`): payment providers take their share
+  of the VAT too, and the existing bases leave it out in a shop that reports net.
+- **An order keeps the rules it was counted with.** They are stored in its snapshot, as
+  `docs/profit-formulas.md` section 6 always said; until now a recalculation read
+  today's. Applying today's rules to the past is a separate, audited action that runs
+  in the background.
+- The fixed part of a rule is converted into the currency of the order. Before, such an
+  order could not be calculated.
+- An order that ships nothing gets no shipping cost, and one with nothing to pay no
+  payment fee.
+
 ## 0.2.0
 
 - **What belongs to OxyProfit Pro is now in OxyProfit Pro.** The price simulator,

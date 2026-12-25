@@ -4,7 +4,7 @@ Tags: woocommerce, profit, cost of goods, margin, cogs
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ up by product, by category and by day.
 = What it counts =
 
 * Cost of goods, with a **history**: what a product cost in March is what March's orders are measured with, and changing today's cost does not move last quarter's profit.
-* Payment and marketplace fees, as rules: a percentage, a fixed part, or both, on the base your processor actually charges — the whole order or the goods alone. The difference is real money.
+* Payment and marketplace fees, as rules: a percentage, a fixed part, or both, on the base your processor actually charges — the whole payment with VAT, or the goods alone. The difference is real money.
 * Shipping charged against shipping paid. The quickest way to find out that free delivery is not free.
 * Refunds, including whether the goods came back saleable. A refund without a return recovers no cost, and the figures say so.
 * Packaging, fulfilment and any other per-unit or per-order cost you record.
@@ -87,7 +87,8 @@ complete and correct, and loses only those screens.
 2. Install and activate OxyProfit.
 3. Open **OxyProfit → Costs** and record what your products cost. You can type them in,
    or download the CSV template, fill it in and upload it back.
-4. Add your payment fees under the cost rules, if the shop pays any.
+4. Open **OxyProfit → Costs → Fees and shipping** and write down what your payment
+   methods charge and what the courier costs you.
 
 Figures appear as orders reach a status that counts as a sale — by default *processing*
 and *completed*. Orders placed before the plugin was installed are listed on the Health
@@ -104,6 +105,18 @@ those are stored with the order. Recording today's cost affects today's orders.
 
 Yes — that is most of the point. The dashboard has a "losing money" list, and it says
 plainly when there is nothing in it rather than padding itself with profitable products.
+
+= Where do I enter the fees of my payment method? =
+
+In **OxyProfit → Costs → Fees and shipping**. A rule is a percentage, a fixed amount, or
+both, for one payment method, one shipping method or one country, or for every order. It
+does not need to integrate with anything: you copy the rates from your contract.
+
+= I had been selling for a while before I wrote the fees down. What about those orders? =
+
+They stay as they were counted, until you say otherwise. On the same screen you can apply
+today's rules to the orders from a date on; it runs in the background, and the figures
+they had before stay in the ledger.
 
 = What is contribution profit? =
 
@@ -137,8 +150,16 @@ spreadsheet.
 3. Costs: cost of goods per product, each one valid from a date, so the past keeps the cost it was sold at.
 4. Health: the plugin checking its own figures against the events behind them.
 5. The profit breakdown on the WooCommerce order screen, next to the order itself.
+6. Fees and shipping: what each payment method charges and what the courier costs, as rules.
 
 == Changelog ==
+
+= 0.2.1 =
+* New screen, Costs → Fees and shipping: what each payment method charges and what shipping really costs you, as a percentage, a fixed amount, or both. The calculation was already there, but there was no way to enter the rules.
+* Payment fees can be taken on the amount paid, VAT included, which is what payment providers charge on.
+* An order keeps the fee rules it was counted with. A rule changed later no longer reaches it when its status changes; you can apply today's rules to past orders on purpose, from a date on.
+* Fixed when a rule has a fixed amount and the order is in another currency: the amount is converted.
+* An order that ships nothing has no shipping cost, and an order with nothing to pay has no payment fee.
 
 = 0.2.0 =
 * The price simulator, customers and cohorts, and the comparative reports are now entirely in OxyProfit Pro. They used to be in this plugin, switched off. Everything in this plugin is usable, and it still records every figure.
@@ -164,6 +185,9 @@ spreadsheet.
 * HPOS ready. No external calls: your costs stay in your own database.
 
 == Upgrade Notice ==
+
+= 0.2.1 =
+Payment fees and shipping costs now have their own screen. Write yours down there: without them the profit shown is too high.
 
 = 0.2.0 =
 If you use OxyProfit Pro, update it to 0.2.0 as well.

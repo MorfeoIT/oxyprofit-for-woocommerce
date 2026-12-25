@@ -33,8 +33,15 @@ enum FeeBase: string {
 	case PRODUCT_REVENUE_GROSS = 'product_revenue_gross';
 
 	/**
-	 * Everything the customer was charged: goods after discounts, plus shipping.
-	 * The usual base for a payment gateway.
+	 * Goods after discounts, plus shipping, as the reports count them: without
+	 * tax unless the reports include it.
 	 */
 	case ORDER_TOTAL = 'order_total';
+
+	/**
+	 * What the customer actually paid, tax included. The usual base for a
+	 * payment gateway, which takes its share of all the money it moves and
+	 * neither knows nor cares that part of it is VAT.
+	 */
+	case AMOUNT_PAID = 'amount_paid';
 }

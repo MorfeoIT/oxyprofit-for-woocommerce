@@ -24,6 +24,7 @@ use Oxysoft\OxyProfit\Engine\OrderCostResolver;
 use Oxysoft\OxyProfit\Engine\ProfitEngine;
 use Oxysoft\OxyProfit\Engine\RuleMatcher;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass( FeeRule::class )]
@@ -73,6 +74,81 @@ final class RuleEngineTest extends TestCase {
 		$this->assertSame( 1000, $net->amount( $context )->minor(), '10% of 100.00' );
 		$this->assertSame( 1200, $gross->amount( $context )->minor(), '10% of 120.00' );
 		$this->assertSame( 1050, $total->amount( $context )->minor(), '10% of 105.00' );
+	}
+
+	public function test_a_payment_fee_is_taken_on_the_money_that_moved_vat_included(): void {
+		$rule = $this->rule( 1, FeeType::GATEWAY, 150, '0.25', FeeBase::AMOUNT_PAID );
+
+		// 122.00 paid on 100.00 of goods: 1.83 and not 1.50, plus the fixed 0.25.
+		$this->assertSame( 208, $rule->amount( $this->context( '100.00', paid: '122.00' ) )->minor() );
+		$this->assertSame( 175, $rule->amount( $this->context( '100.00' ) )->minor(), 'the order total when the amount is unknown' );
+	}
+
+	public function test_an_order_that_costs_nothing_has_no_payment_fee(): void {
+		$rule = $this->rule( 1, FeeType::GATEWAY, 0, '0.25', FeeBase::AMOUNT_PAID );
+
+		$this->assertTrue( $rule->applies_to( $this->context( '10.00' ) ) );
+		$this->assertFalse( $rule->applies_to( $this->context( '0' ) ) );
+	}
+
+	public function test_an_order_that_ships_nothing_has_no_shipping_cost(): void {
+		$rule = $this->rule( 1, FeeType::SHIPPING, 0, '6.40', FeeBase::ORDER_TOTAL );
+
+		$this->assertTrue( $rule->applies_to( $this->context( '10.00' ) ) );
+		$this->assertFalse( $rule->applies_to( $this->context( '10.00', method: '' ) ) );
+	}
+
+	public function test_the_fixed_part_follows_the_currency_of_the_order(): void {
+		$rule    = $this->rule( 1, FeeType::GATEWAY, 150, '1.00', FeeBase::ORDER_TOTAL );
+		$dollars = $rule->in_currency( 'USD', 1100000000000 );
+
+		$this->assertSame( 110, $dollars->fixed->minor() );
+		$this->assertSame( 'USD', $dollars->fixed->currency() );
+		$this->assertSame( 150, $dollars->percentage_bp );
+		$this->assertSame( $rule, $rule->in_currency( 'EUR', 1100000000000 ), 'nothing to convert' );
+	}
+
+	public function test_a_rule_survives_being_kept_with_an_order(): void {
+		$rule = $this->rule( 7, FeeType::GATEWAY, 290, '0.35', FeeBase::AMOUNT_PAID, new RuleConditions( gateway: 'stripe', country: 'DE' ), 20, true );
+		$json = json_decode( (string) json_encode( $rule->to_array() ), true );
+
+		$this->assertEquals( $rule, FeeRule::from_array( $json ) );
+	}
+
+	public function test_an_unreadable_stored_rule_is_refused_rather_than_guessed_at(): void {
+		$stored = $this->rule( 1, FeeType::GATEWAY, 290, '0', FeeBase::ORDER_TOTAL )->to_array();
+
+		$this->assertNull( FeeRule::from_array( array( 'base' => 'something_else' ) + $stored ) );
+		$this->assertNull( FeeRule::from_array( array( 'type' => 'something_else' ) + $stored ) );
+		$this->assertNull( FeeRule::from_array( array() ) );
+	}
+
+	#[DataProvider( 'percentages' )]
+	public function test_a_typed_percentage_is_read( string $typed, ?int $expected ): void {
+		if ( null === $expected ) {
+			$this->expectException( \InvalidArgumentException::class );
+		}
+
+		$this->assertSame( $expected, FeeRule::percentage_from_string( $typed ) );
+	}
+
+	/**
+	 * @return array<string, array{string, int|null}>
+	 */
+	public static function percentages(): array {
+		return array(
+			'dot'               => array( '1.5', 150 ),
+			'comma'             => array( '1,5', 150 ),
+			'with the sign'     => array( ' 2,90 % ', 290 ),
+			'one hundredth'     => array( '0.05', 5 ),
+			'whole'             => array( '3', 300 ),
+			'nothing'           => array( '', 0 ),
+			'all of it'         => array( '100', 10000 ),
+			'more than all'     => array( '100.01', null ),
+			'too many decimals' => array( '1.255', null ),
+			'negative'          => array( '-1', null ),
+			'words'             => array( 'abc', null ),
+		);
 	}
 
 	// ------------------------------------------------------------ matching.
@@ -416,6 +492,8 @@ final class RuleEngineTest extends TestCase {
 	 * @param string      $gateway    Payment method.
 	 * @param string      $country    Country code.
 	 * @param list<int>   $categories Categories in the order.
+	 * @param string      $method     Shipping method.
+	 * @param string|null $paid       Amount paid, tax included.
 	 * @return OrderContext
 	 */
 	private function context(
@@ -424,7 +502,9 @@ final class RuleEngineTest extends TestCase {
 		?string $gross = null,
 		string $gateway = '',
 		string $country = '',
-		array $categories = array()
+		array $categories = array(),
+		string $method = 'flat_rate',
+		?string $paid = null
 	): OrderContext {
 		return new OrderContext(
 			'EUR',
@@ -433,13 +513,14 @@ final class RuleEngineTest extends TestCase {
 			Money::from_decimal_string( $shipping, 'EUR' ),
 			10000,
 			$gateway,
-			'',
+			$method,
 			$country,
 			array(),
 			array(),
 			array(),
 			array(),
-			$categories
+			$categories,
+			null === $paid ? null : Money::from_decimal_string( $paid, 'EUR' )
 		);
 	}
 }

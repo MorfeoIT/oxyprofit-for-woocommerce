@@ -18,6 +18,7 @@ namespace Oxysoft\OxyProfit\Persistence;
 
 use Oxysoft\OxyProfit\Domain\CustomerKey;
 use Oxysoft\OxyProfit\Domain\EventType;
+use Oxysoft\OxyProfit\Domain\FeeRule;
 use Oxysoft\OxyProfit\Domain\Flag;
 use Oxysoft\OxyProfit\Domain\ItemProfit;
 use Oxysoft\OxyProfit\Domain\OrderSnapshot;
@@ -70,6 +71,7 @@ final class OrderProfitRepository {
 	 * @param string        $payment_method  Gateway id.
 	 * @param string        $shipping_method Shipping method id.
 	 * @param string        $customer_key    Identity customer reports group on.
+	 * @param list<FeeRule> $fee_rules       Rules the order was priced with.
 	 * @return bool
 	 */
 	public function save(
@@ -80,7 +82,8 @@ final class OrderProfitRepository {
 		string $country = '',
 		string $payment_method = '',
 		string $shipping_method = '',
-		string $customer_key = ''
+		string $customer_key = '',
+		array $fee_rules = array()
 	): bool {
 		global $wpdb;
 
@@ -97,7 +100,7 @@ final class OrderProfitRepository {
 				'contribution_profit_minor' => $result->contribution_profit()->minor(),
 				'margin_bp'                 => $result->margin_bp(),
 				'flags'                     => Flag::to_string( $result->flags ),
-				'snapshot'                  => (string) wp_json_encode( $this->snapshot_to_array( $snapshot ) ),
+				'snapshot'                  => (string) wp_json_encode( $this->snapshot_to_array( $snapshot, $fee_rules ) ),
 				'snapshot_at'               => $now,
 				'calculation_version'       => $result->calculation_version,
 				'order_date_local'          => $snapshot->event_date_local,
@@ -165,6 +168,63 @@ final class OrderProfitRepository {
 		);
 
 		return is_array( $row ) ? $row : null;
+	}
+
+	/**
+	 * The fee rules an order was priced with, or null when it never was.
+	 *
+	 * An empty list is an answer — the order was counted when there were no
+	 * rules — and is not the same as null, which also covers the rows written
+	 * before the rules were kept.
+	 *
+	 * @param int $order_id Order to read.
+	 * @return list<FeeRule>|null
+	 */
+	public function fee_rules( int $order_id ): ?array {
+		$row      = $this->find( $order_id );
+		$snapshot = null === $row ? null : json_decode( (string) $row['snapshot'], true );
+
+		if ( ! is_array( $snapshot ) || ! isset( $snapshot['fee_rules'] ) || ! is_array( $snapshot['fee_rules'] ) ) {
+			return null;
+		}
+
+		$rules = array();
+
+		foreach ( $snapshot['fee_rules'] as $stored ) {
+			$rule = is_array( $stored ) ? FeeRule::from_array( $stored ) : null;
+
+			if ( null !== $rule ) {
+				$rules[] = $rule;
+			}
+		}
+
+		return $rules;
+	}
+
+	/**
+	 * Calculated orders from a date on, a page at a time.
+	 *
+	 * @param string $from  First order date, "Y-m-d".
+	 * @param int    $after Only orders with a higher id than this.
+	 * @param int    $limit How many at most.
+	 * @return list<int>
+	 */
+	public function order_ids_from( string $from, int $after, int $limit ): array {
+		global $wpdb;
+
+		$table = Tables::name( Tables::ORDER_PROFIT );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, every value bound through prepare().
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT order_id FROM {$table} WHERE order_date_local >= %s AND order_id > %d ORDER BY order_id ASC LIMIT %d",
+				$from,
+				$after,
+				$limit
+			)
+		);
+
+		return array_values( array_map( 'intval', $ids ) );
 	}
 
 	/**
@@ -294,10 +354,11 @@ final class OrderProfitRepository {
 	 * A JSON-safe rendering of the snapshot, for the audit trail and for the
 	 * debug panel that explains where a number came from.
 	 *
-	 * @param OrderSnapshot $snapshot Frozen inputs.
+	 * @param OrderSnapshot $snapshot  Frozen inputs.
+	 * @param list<FeeRule> $fee_rules Rules the order was priced with.
 	 * @return array<string, mixed>
 	 */
-	private function snapshot_to_array( OrderSnapshot $snapshot ): array {
+	private function snapshot_to_array( OrderSnapshot $snapshot, array $fee_rules ): array {
 		$items = array();
 
 		foreach ( $snapshot->items as $item ) {
@@ -337,6 +398,7 @@ final class OrderProfitRepository {
 			'items'             => $items,
 			'order_level_costs' => $costs,
 			'flags'             => Flag::to_string( $snapshot->flags ),
+			'fee_rules'         => array_map( static fn ( FeeRule $rule ): array => $rule->to_array(), $fee_rules ),
 		);
 	}
 }

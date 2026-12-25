@@ -223,6 +223,12 @@ $oxyprofit_own_orders = 'SELECT order_id, gross_revenue_minor, net_revenue_minor
 // phpcs:ignore WordPress.DB
 $oxyprofit_own_before = (array) $wpdb->get_results( $oxyprofit_own_orders, ARRAY_A );
 
+// Each order also remembers the rules it was priced with. Recalculating it while
+// they are switched off would make it remember none, so what it remembers now is
+// put back at the end.
+// phpcs:ignore WordPress.DB
+$oxyprofit_own_snapshots = (array) $wpdb->get_results( 'SELECT order_id, snapshot FROM ' . Tables::name( Tables::ORDER_PROFIT ), ARRAY_A );
+
 // A shop being tried out may have fee rules of its own, and every figure below is
 // worked out by hand without them. They are switched off for the length of the
 // run and back on at the end of the request, whichever way it ends.
@@ -495,6 +501,329 @@ oxyprofit_equals(
 	(int) ( $oxyprofit_row_d['contribution_profit_minor'] ?? 0 ),
 	oxyprofit_event_sum( $oxyprofit_order_d->get_id() )
 );
+
+// ---------------------------------------------------------- the rules screen.
+
+WP_CLI::log( 'Fees and shipping screen' );
+
+/**
+ * Press a button of the screen and report where it led.
+ *
+ * The handlers end in a redirect and an exit. The redirect is turned into an
+ * exception, so the real handler runs to its real end and the run goes on.
+ *
+ * @param string               $action Admin-post action.
+ * @param array<string, mixed> $fields What the form sends.
+ * @param string|null          $nonce  Nonce action, null to send none.
+ * @return string The outcome in the address, or "refused".
+ */
+function oxyprofit_press( string $action, array $fields, ?string $nonce ): string {
+	$rules    = new \Oxysoft\OxyProfit\Persistence\CostRuleRepository();
+	$backfill = $GLOBALS['oxyprofit_backfill'];
+	$screen   = new \Oxysoft\OxyProfit\Admin\CostRules( $rules, $backfill );
+
+	$redirect = static function ( $location ) {
+		throw new RuntimeException( 'to:' . $location );
+	};
+	$die      = static fn () => static function () {
+		throw new RuntimeException( 'refused' );
+	};
+
+	add_filter( 'wp_redirect', $redirect, 0 );
+	add_filter( 'wp_die_handler', $die, 99 );
+
+	$_POST    = wp_slash( $fields );
+	$_REQUEST = $_POST;
+
+	if ( null !== $nonce ) {
+		$_POST['_oxyprofit_nonce']    = wp_create_nonce( $nonce );
+		$_REQUEST['_oxyprofit_nonce'] = $_POST['_oxyprofit_nonce'];
+	}
+
+	$handlers = array(
+		\Oxysoft\OxyProfit\Admin\CostRules::SAVE_ACTION   => 'handle_save',
+		\Oxysoft\OxyProfit\Admin\CostRules::TOGGLE_ACTION => 'handle_toggle',
+		\Oxysoft\OxyProfit\Admin\CostRules::DELETE_ACTION => 'handle_delete',
+		\Oxysoft\OxyProfit\Admin\CostRules::APPLY_ACTION  => 'handle_apply',
+	);
+
+	$outcome = 'nothing happened';
+
+	try {
+		$screen->{$handlers[ $action ]}();
+	} catch ( RuntimeException $e ) {
+		$outcome = $e->getMessage();
+	}
+
+	remove_filter( 'wp_redirect', $redirect, 0 );
+	remove_filter( 'wp_die_handler', $die, 99 );
+
+	$_POST    = array();
+	$_REQUEST = array();
+
+	if ( 0 === strpos( $outcome, 'to:' ) ) {
+		parse_str( (string) wp_parse_url( substr( $outcome, 3 ), PHP_URL_QUERY ), $query );
+
+		return (string) ( $query['outcome'] ?? 'no outcome' );
+	}
+
+	return $outcome;
+}
+
+/**
+ * An order paid with a given method, with VAT in what was paid.
+ *
+ * @param int    $product_id Product sold, once, at 30.00.
+ * @param string $gateway    Payment method.
+ * @param string $total      What the customer paid.
+ * @param string $currency   Currency.
+ * @return WC_Order
+ */
+function oxyprofit_make_paid_order( int $product_id, string $gateway, string $total, string $currency = 'EUR' ) {
+	$order = wc_create_order();
+	$order->add_product( wc_get_product( $product_id ), 1 );
+	$order->set_currency( $currency );
+	$order->set_date_created( '2026-04-10 09:00:00' );
+	$order->set_payment_method( $gateway );
+	$order->calculate_totals( false );
+	$order->set_total( $total );
+	$order->save();
+	$order->update_status( 'processing' );
+
+	return wc_get_order( $order->get_id() );
+}
+
+$oxyprofit_backfill_calculator = new \Oxysoft\OxyProfit\Service\OrderCalculator(
+	new \Oxysoft\OxyProfit\Integration\OrderCollector(
+		new \Oxysoft\OxyProfit\Engine\OrderCostResolver( new \Oxysoft\OxyProfit\Engine\RuleMatcher() ),
+		$oxyprofit_rules
+	),
+	new \Oxysoft\OxyProfit\Engine\SnapshotFactory(
+		new \Oxysoft\OxyProfit\Engine\CostEngine( array( new CostHistoryRepository() ) ),
+		\Oxysoft\OxyProfit\Engine\ProfitEngine::CALCULATION_VERSION,
+		false
+	),
+	new \Oxysoft\OxyProfit\Engine\ProfitEngine(),
+	new \Oxysoft\OxyProfit\Persistence\LedgerRepository(),
+	new \Oxysoft\OxyProfit\Persistence\OrderProfitRepository(),
+	new \Oxysoft\OxyProfit\Persistence\AggregateRepository()
+);
+
+$GLOBALS['oxyprofit_backfill'] = new \Oxysoft\OxyProfit\Service\RuleBackfill(
+	$oxyprofit_backfill_calculator,
+	new \Oxysoft\OxyProfit\Persistence\OrderProfitRepository(),
+	$oxyprofit_rules
+);
+
+// The rules set aside at the start are still in the table, only switched off.
+$oxyprofit_rules_there  = count( $oxyprofit_rules->all() );
+$oxyprofit_screen_user  = get_current_user_id();
+$oxyprofit_screen_admin = get_users(
+	array(
+		'role'   => 'administrator',
+		'number' => 1,
+		'fields' => 'ID',
+	)
+);
+$oxyprofit_save         = \Oxysoft\OxyProfit\Admin\CostRules::SAVE_ACTION;
+$oxyprofit_toggle       = \Oxysoft\OxyProfit\Admin\CostRules::TOGGLE_ACTION;
+$oxyprofit_delete       = \Oxysoft\OxyProfit\Admin\CostRules::DELETE_ACTION;
+$oxyprofit_form         = array(
+	'rule_id'    => '0',
+	'type'       => 'gateway',
+	'label'      => 'Verification "cod" <b>rule</b>',
+	'percentage' => '1,5',
+	'fixed'      => '0,25',
+	'base'       => 'amount_paid',
+	'gateway'    => 'cod',
+);
+
+wp_set_current_user( 0 );
+oxyprofit_check( 'a visitor cannot save a rule', 'refused' === oxyprofit_press( $oxyprofit_save, $oxyprofit_form, $oxyprofit_save ) );
+
+wp_set_current_user( (int) $oxyprofit_screen_admin[0] );
+oxyprofit_check( 'nor can an administrator without a nonce', 'refused' === oxyprofit_press( $oxyprofit_save, $oxyprofit_form, null ) );
+oxyprofit_check( 'a percentage that is not one is refused', 'percentage' === oxyprofit_press( $oxyprofit_save, array( 'percentage' => '1.555' ) + $oxyprofit_form, $oxyprofit_save ) );
+oxyprofit_check( 'an amount that is not one is refused', 'fixed' === oxyprofit_press( $oxyprofit_save, array( 'fixed' => 'abc' ) + $oxyprofit_form, $oxyprofit_save ) );
+oxyprofit_check( 'a negative amount is refused', 'fixed' === oxyprofit_press( $oxyprofit_save, array( 'fixed' => '-1' ) + $oxyprofit_form, $oxyprofit_save ) );
+oxyprofit_check(
+	'a rule that costs nothing is refused',
+	'empty' === oxyprofit_press(
+		$oxyprofit_save,
+		array(
+			'percentage' => '',
+			'fixed'      => '0',
+		) + $oxyprofit_form,
+		$oxyprofit_save
+	)
+);
+oxyprofit_equals( 'and none of them left a rule behind', $oxyprofit_rules_there, count( $oxyprofit_rules->all() ) );
+
+$oxyprofit_tab_screen = new \Oxysoft\OxyProfit\Admin\CostRules( $oxyprofit_rules, $GLOBALS['oxyprofit_backfill'] );
+
+ob_start();
+$oxyprofit_tab_screen->render();
+$oxyprofit_tab_html = (string) ob_get_clean();
+
+oxyprofit_check( 'a refused form comes back as it was typed', false !== strpos( $oxyprofit_tab_html, 'name="label" maxlength="190" value="Verification' ) );
+
+oxyprofit_check( 'the screen saves a rule', 'saved' === oxyprofit_press( $oxyprofit_save, $oxyprofit_form, $oxyprofit_save ) );
+
+$oxyprofit_all_rules  = $oxyprofit_rules->all();
+$oxyprofit_screen_one = end( $oxyprofit_all_rules );
+
+oxyprofit_equals( 'with the percentage that was typed', 150, $oxyprofit_screen_one->percentage_bp );
+oxyprofit_equals( 'and the fixed part', 25, $oxyprofit_screen_one->fixed->minor() );
+oxyprofit_check( 'for that payment method only', 'cod' === $oxyprofit_screen_one->conditions->gateway );
+
+ob_start();
+$oxyprofit_tab_screen->render();
+$oxyprofit_tab_html = (string) ob_get_clean();
+
+oxyprofit_check( 'the list shows it', false !== strpos( $oxyprofit_tab_html, '1.5%' ) && false !== strpos( $oxyprofit_tab_html, '0.25 EUR' ) );
+oxyprofit_check( 'and its name cannot carry markup', false === strpos( $oxyprofit_tab_html, '<b>rule</b>' ) );
+
+// 30.00 of goods, 36.60 paid with VAT: 1.5% of 36.60 is 0.549, 0.55, plus 0.25.
+$oxyprofit_paid = oxyprofit_make_paid_order( $oxyprofit_product_a, 'cod', '36.60' );
+$oxyprofit_fee  = static fn ( WC_Order $order ): int => (int) ( oxyprofit_profit_row( $order->get_id() )['gateway_fee_minor'] ?? 0 );
+
+oxyprofit_equals( 'an order pays the fee of its payment method, on the VAT too', 80, $oxyprofit_fee( $oxyprofit_paid ) );
+
+$oxyprofit_free_order = oxyprofit_make_paid_order( $oxyprofit_product_a, 'cod', '0' );
+
+oxyprofit_equals( 'an order with nothing to pay has no payment fee', 0, $oxyprofit_fee( $oxyprofit_free_order ) );
+
+// A sale in dollars, a rule in euros. The rate is what a currency plugin gives.
+$oxyprofit_rate_usd = static fn (): int => 2000000000000;
+add_filter( 'oxyprofit_base_to_order_rate', $oxyprofit_rate_usd );
+$oxyprofit_dollars = oxyprofit_make_paid_order( $oxyprofit_product_a, 'cod', '40.00', 'USD' );
+remove_filter( 'oxyprofit_base_to_order_rate', $oxyprofit_rate_usd );
+
+// 1.5% of 40.00 is 0.60, plus 0.25 euros that are 0.50 dollars.
+oxyprofit_equals( 'a foreign-currency order converts the fixed part', 110, $oxyprofit_fee( $oxyprofit_dollars ) );
+
+// The past does not move by itself.
+$oxyprofit_dearer = array(
+	'rule_id'    => (string) $oxyprofit_screen_one->id,
+	'percentage' => '10',
+	'fixed'      => '',
+) + $oxyprofit_form;
+
+oxyprofit_check( 'the screen edits a rule', 'saved' === oxyprofit_press( $oxyprofit_save, $oxyprofit_dearer, $oxyprofit_save ) );
+oxyprofit_equals( 'without making a second one', $oxyprofit_rules_there + 1, count( $oxyprofit_rules->all() ) );
+
+$oxyprofit_paid->update_status( 'completed' );
+oxyprofit_equals( 'an order already counted keeps the rules it was counted with', 80, $oxyprofit_fee( $oxyprofit_paid ) );
+
+$oxyprofit_newer = oxyprofit_make_paid_order( $oxyprofit_product_a, 'cod', '36.60' );
+oxyprofit_equals( 'a new one gets the new rule', 366, $oxyprofit_fee( $oxyprofit_newer ) );
+
+// Until somebody asks.
+oxyprofit_check(
+	'a date that does not exist is refused',
+	'date' === oxyprofit_press(
+		\Oxysoft\OxyProfit\Admin\CostRules::APPLY_ACTION,
+		array( 'from' => '2026-02-31' ),
+		\Oxysoft\OxyProfit\Admin\CostRules::APPLY_ACTION
+	)
+);
+oxyprofit_check(
+	'applying the rules to the past is queued',
+	'applied' === oxyprofit_press(
+		\Oxysoft\OxyProfit\Admin\CostRules::APPLY_ACTION,
+		array( 'from' => '2099-01-01' ),
+		\Oxysoft\OxyProfit\Admin\CostRules::APPLY_ACTION
+	) && $GLOBALS['oxyprofit_backfill']->is_running()
+);
+\Oxysoft\OxyProfit\Service\RuleBackfill::unschedule();
+oxyprofit_check( 'and can be dropped', ! $GLOBALS['oxyprofit_backfill']->is_running() );
+
+$oxyprofit_repriced = $GLOBALS['oxyprofit_backfill']->run( '2026-04-10', $oxyprofit_paid->get_id() - 1 );
+
+oxyprofit_check( 'the background work reprices the orders', $oxyprofit_repriced >= 4 );
+oxyprofit_equals( 'and the old order now has today\'s fee', 366, $oxyprofit_fee( $oxyprofit_paid ) );
+oxyprofit_equals(
+	'with its events still adding up to its profit',
+	(int) ( oxyprofit_profit_row( $oxyprofit_paid->get_id() )['contribution_profit_minor'] ?? 0 ),
+	oxyprofit_event_sum( $oxyprofit_paid->get_id() )
+);
+
+// Shipping, on orders that ship and on orders that do not.
+oxyprofit_check(
+	'the screen saves a shipping cost',
+	'saved' === oxyprofit_press(
+		$oxyprofit_save,
+		array(
+			'type'       => 'shipping',
+			'label'      => '',
+			'percentage' => '',
+			'fixed'      => '7.40',
+			'gateway'    => '',
+		) + $oxyprofit_form,
+		$oxyprofit_save
+	)
+);
+
+$oxyprofit_all_rules   = $oxyprofit_rules->all();
+$oxyprofit_screen_ship = end( $oxyprofit_all_rules );
+$oxyprofit_shipped     = oxyprofit_make_order( $oxyprofit_product_a, 1, '2026-04-10 09:00:00', '5.00' );
+$oxyprofit_digital     = oxyprofit_make_order( $oxyprofit_product_a, 1, '2026-04-10 09:00:00' );
+
+oxyprofit_check( 'a rule without a name is called after its kind', '' !== $oxyprofit_screen_ship->label );
+oxyprofit_equals( 'an order that ships pays it', 740, (int) ( oxyprofit_profit_row( $oxyprofit_shipped->get_id() )['shipping_cost_minor'] ?? 0 ) );
+oxyprofit_equals( 'an order that ships nothing does not', 0, (int) ( oxyprofit_profit_row( $oxyprofit_digital->get_id() )['shipping_cost_minor'] ?? 0 ) );
+
+// Off, and gone.
+$oxyprofit_row_of = static fn ( int $id ): array => array( 'rule_id' => (string) $id );
+
+oxyprofit_check(
+	'a button for one rule does not work on another',
+	'refused' === oxyprofit_press( $oxyprofit_toggle, $oxyprofit_row_of( $oxyprofit_screen_ship->id ), $oxyprofit_toggle . '_' . $oxyprofit_screen_one->id )
+);
+oxyprofit_check(
+	'the screen turns a rule off',
+	'off' === oxyprofit_press( $oxyprofit_toggle, $oxyprofit_row_of( $oxyprofit_screen_ship->id ), $oxyprofit_toggle . '_' . $oxyprofit_screen_ship->id )
+		&& false === $oxyprofit_rules->find( $oxyprofit_screen_ship->id )?->enabled
+);
+
+foreach ( array( $oxyprofit_screen_one->id, $oxyprofit_screen_ship->id ) as $oxyprofit_gone ) {
+	oxyprofit_check(
+		'and deletes it',
+		'deleted' === oxyprofit_press( $oxyprofit_delete, $oxyprofit_row_of( $oxyprofit_gone ), $oxyprofit_delete . '_' . $oxyprofit_gone )
+	);
+}
+
+oxyprofit_equals( 'leaving the rules that were there', $oxyprofit_rules_there, count( $oxyprofit_rules->all() ) );
+
+// phpcs:ignore WordPress.DB
+$oxyprofit_rule_audit = $wpdb->get_col( $wpdb->prepare( 'SELECT action FROM ' . Tables::name( Tables::AUDIT_LOG ) . " WHERE object_type = 'cost_rule' AND object_id = %s ORDER BY id", (string) $oxyprofit_screen_one->id ) );
+oxyprofit_check( 'and the audit log says who did what', array( 'create', 'update', 'delete' ) === $oxyprofit_rule_audit, implode( ',', $oxyprofit_rule_audit ) );
+
+// Somebody who may look but not touch.
+$oxyprofit_viewer = wp_insert_user(
+	array(
+		'user_login' => 'oxyprofit-verify-' . wp_generate_password( 8, false ),
+		'user_pass'  => wp_generate_password( 24 ),
+		'role'       => 'shop_manager',
+	)
+);
+
+wp_set_current_user( (int) $oxyprofit_viewer );
+ob_start();
+$oxyprofit_tab_screen->render();
+$oxyprofit_viewer_html = (string) ob_get_clean();
+
+oxyprofit_check( 'a shop manager sees the rules', false !== strpos( $oxyprofit_viewer_html, 'Verification gateway rule' ) );
+oxyprofit_check( 'without a form to change them', false === strpos( $oxyprofit_viewer_html, '<form' ) );
+oxyprofit_check( 'and cannot save one', 'refused' === oxyprofit_press( $oxyprofit_save, $oxyprofit_form, $oxyprofit_save ) );
+
+wp_set_current_user( $oxyprofit_screen_user );
+require_once ABSPATH . 'wp-admin/includes/user.php';
+wp_delete_user( (int) $oxyprofit_viewer );
+
+foreach ( array( $oxyprofit_paid, $oxyprofit_free_order, $oxyprofit_dollars, $oxyprofit_newer, $oxyprofit_shipped, $oxyprofit_digital ) as $oxyprofit_done_with ) {
+	wc_get_order( $oxyprofit_done_with->get_id() )->delete( true );
+}
 
 // ---------------------------------------------------------- manual costs.
 
@@ -1277,7 +1606,8 @@ add_filter( 'wp_redirect', $oxyprofit_no_redirect, 99 );
 $oxyprofit_screen = new \Oxysoft\OxyProfit\Admin\Costs(
 	$oxyprofit_catalogue,
 	$oxyprofit_costs,
-	$oxyprofit_importer
+	$oxyprofit_importer,
+	new \Oxysoft\OxyProfit\Admin\CostRules( $oxyprofit_rules, $GLOBALS['oxyprofit_backfill'] )
 );
 
 /**
@@ -2229,6 +2559,12 @@ if ( array() !== $oxyprofit_set_aside ) {
 }
 
 $oxyprofit_rules->flush();
+
+foreach ( $oxyprofit_own_snapshots as $oxyprofit_own_snapshot ) {
+	// phpcs:ignore WordPress.DB
+	$wpdb->update( Tables::name( Tables::ORDER_PROFIT ), array( 'snapshot' => $oxyprofit_own_snapshot['snapshot'] ), array( 'order_id' => $oxyprofit_own_snapshot['order_id'] ) );
+}
+
 oxyprofit_recalculate_everything();
 
 // phpcs:ignore WordPress.DB

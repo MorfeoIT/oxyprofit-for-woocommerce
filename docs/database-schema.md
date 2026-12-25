@@ -134,8 +134,10 @@ KEY idx_replacement (replacement_of_order_id)
 ```
 
 The `snapshot` column is what makes invariant D1 hold: it stores the resolved unit
-costs and the fee rules that were matched, so a recalculation reproduces the original
-figures without consulting current product costs.
+costs and, under `fee_rules`, the rules in force when the order was first counted, so a
+recalculation reproduces the original figures. A row written before 0.2.1 has no
+`fee_rules` and is priced with the rules in force the next time it is calculated, which
+are then kept.
 
 ---
 
@@ -206,7 +208,7 @@ inside a transaction. Overlaps are rejected, not merged.
 | `percentage_bp` | INT NOT NULL DEFAULT 0 | basis points |
 | `fixed_minor` | BIGINT NOT NULL DEFAULT 0 | |
 | `currency` | CHAR(3) NOT NULL | |
-| `fee_base` | VARCHAR(32) NOT NULL | `product_revenue_net`, `order_total`, `order_total_incl_shipping` |
+| `fee_base` | VARCHAR(32) NOT NULL | `amount_paid`, `order_total`, `product_revenue_net`, `product_revenue_gross` |
 | `conditions` | LONGTEXT NOT NULL | JSON, see formulas §5.4 |
 | `priority` | INT NOT NULL DEFAULT 10 | |
 | `stackable` | TINYINT(1) NOT NULL DEFAULT 0 | |

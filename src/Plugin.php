@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Oxysoft\OxyProfit;
 
+use Oxysoft\OxyProfit\Admin\CostRules;
 use Oxysoft\OxyProfit\Admin\Costs;
 use Oxysoft\OxyProfit\Admin\Dashboard;
 use Oxysoft\OxyProfit\Admin\Health;
@@ -41,6 +42,7 @@ use Oxysoft\OxyProfit\Persistence\OrderProfitRepository;
 use Oxysoft\OxyProfit\Persistence\ReportRepository;
 use Oxysoft\OxyProfit\Service\AggregationService;
 use Oxysoft\OxyProfit\Service\OrderCalculator;
+use Oxysoft\OxyProfit\Service\RuleBackfill;
 
 /**
  * Builds the object graph and registers the hooks.
@@ -92,6 +94,11 @@ final class Plugin {
 
 		( new OrderHooks( $calculator, $profits, $aggregates ) )->register();
 		( new Scheduler( $aggregation ) )->register();
+
+		// Outside is_admin(): the work happens in a background request.
+		$backfill = new RuleBackfill( $calculator, $profits, new CostRuleRepository() );
+		$backfill->register();
+
 		( new PrivacyEraser( $customers ) )->register();
 
 		// Outside is_admin(): a REST request is not an admin request.
@@ -104,7 +111,11 @@ final class Plugin {
 			( new OrderProfitMetabox( $profits, $ledger ) )->register();
 			( new Dashboard( $reports ) )->register();
 			( new Reports( $reports ) )->register();
-			( new Costs( $catalogue, $history, new CostImportService( $history ) ) )->register();
+
+			$cost_rules = new CostRules( new CostRuleRepository(), $backfill );
+			$cost_rules->register();
+
+			( new Costs( $catalogue, $history, new CostImportService( $history ), $cost_rules ) )->register();
 			( new Health( $integrity, $calculator, $aggregation ) )->register();
 			( new CsvExporter( $reports, $catalogue ) )->register();
 		}

@@ -34,6 +34,7 @@ final class OrderContext {
 	 * @param list<int>    $product_ids            Products in the order.
 	 * @param list<int>    $variation_ids          Variations in the order.
 	 * @param list<int>    $category_ids           Categories represented in the order.
+	 * @param Money|null   $amount_paid            What the customer paid, tax included. Null when unknown.
 	 */
 	public function __construct(
 		public readonly string $currency,
@@ -48,7 +49,8 @@ final class OrderContext {
 		public readonly array $customer_roles = array(),
 		public readonly array $product_ids = array(),
 		public readonly array $variation_ids = array(),
-		public readonly array $category_ids = array()
+		public readonly array $category_ids = array(),
+		public readonly ?Money $amount_paid = null
 	) {
 	}
 
@@ -63,11 +65,24 @@ final class OrderContext {
 			FeeBase::PRODUCT_REVENUE_NET   => $this->product_revenue_net,
 			FeeBase::PRODUCT_REVENUE_GROSS => $this->product_revenue_gross,
 			FeeBase::ORDER_TOTAL           => $this->order_total(),
+			FeeBase::AMOUNT_PAID           => $this->amount_paid(),
 		};
 	}
 
 	/**
-	 * Everything the customer was charged.
+	 * What the customer paid, tax included.
+	 *
+	 * Falls back to the order total when the caller does not know: the two are
+	 * the same figure on an order without tax.
+	 *
+	 * @return Money
+	 */
+	public function amount_paid(): Money {
+		return $this->amount_paid ?? $this->order_total();
+	}
+
+	/**
+	 * Goods after discounts plus shipping, as the reports count them.
 	 *
 	 * @return Money
 	 */

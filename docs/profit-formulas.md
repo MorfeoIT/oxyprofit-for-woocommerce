@@ -261,7 +261,8 @@ A fee rule is `(percentage_bp, fixed_minor, base)` where `base` is one of:
 |---|---|
 | `product_revenue_net` | goods after discounts — what the items actually earned |
 | `product_revenue_gross` | goods at list price, before discounts — used by affiliate schemes that pay on the catalogue price |
-| `order_total` | goods after discounts **plus shipping revenue** — the usual base for a payment gateway, which charges on everything it moves |
+| `order_total` | goods after discounts **plus shipping revenue**, without tax when the reports are net |
+| `amount_paid` | what the customer paid, tax included — the usual base for a payment gateway, which takes its share of the VAT as well |
 
 Processors disagree about this and the difference is systematic, not a rounding
 error, so the base is declared per rule and never assumed.
@@ -276,6 +277,13 @@ Example — 1.5% + €0.25 on an order base of €59.90:
 round_half_up(5990 * 150 / 10000) = round_half_up(89.85) = 90
 fee = 90 + 25 = 115   ( = €1.15 )
 ```
+
+The fixed part is written in the store's currency. On an order in another one it is
+converted with the same rate as the unit costs, before it is added.
+
+Two orders never get a fee, whatever the conditions say: a `gateway` rule does not apply
+when nothing was paid, and a `shipping` rule does not apply when the order has no
+shipping method.
 
 ### 5.4 Rule matching
 
@@ -319,8 +327,9 @@ row. All later recalculations of that order reuse the snapshot.
 
 The only ways to alter a snapshot are:
 
-- an explicit administrative *Recalculate with current costs* action, which is
-  audited and warns before running;
+- the *Apply today's rules* action of the fees screen, which reprices the orders from a
+  date on with the fee rules in force now; it asks before running and is audited. It
+  does not touch unit costs, which follow their own dates;
 - a compensating `MANUAL_ADJUSTMENT` event.
 
 **Required regression scenario (release gate):**

@@ -11,6 +11,7 @@ namespace Oxysoft\OxyProfit\Integration;
 
 use Oxysoft\OxyProfit\Domain\CustomerKey;
 use Oxysoft\OxyProfit\Domain\EventType;
+use Oxysoft\OxyProfit\Domain\FeeBase;
 use Oxysoft\OxyProfit\Domain\FeeRule;
 use Oxysoft\OxyProfit\Domain\FeeType;
 use Oxysoft\OxyProfit\Domain\LedgerEvent;
@@ -81,10 +82,11 @@ final class OrderCollector {
 	/**
 	 * Build the engine's input from an order.
 	 *
-	 * @param WC_Order $order Order to read.
+	 * @param WC_Order           $order  Order to read.
+	 * @param list<FeeRule>|null $frozen Rules the order was first priced with, or null to use today's.
 	 * @return OrderInput
 	 */
-	public function collect( WC_Order $order ): OrderInput {
+	public function collect( WC_Order $order, ?array $frozen = null ): OrderInput {
 		$currency      = $order->get_currency();
 		$base_currency = get_woocommerce_currency();
 		$includes_tax  = Settings::includes_tax();
@@ -123,8 +125,13 @@ final class OrderCollector {
 			$currency
 		);
 
-		$context = $this->context( $order, $items, $shipping_revenue, $currency );
-		$rules   = $this->rules->enabled();
+		$context  = $this->context( $order, $items, $shipping_revenue, $currency );
+		$to_order = $this->base_to_order_rate( $order, $currency, $base_currency );
+		$in_force = $frozen ?? $this->rules->enabled();
+		$rules    = array_map(
+			static fn ( FeeRule $rule ): FeeRule => $rule->in_currency( $currency, $to_order ),
+			$in_force
+		);
 
 		$order_level_costs = array_merge(
 			$this->resolver->resolve( $context, $rules, $this->manual_costs( $order, $currency ) ),
@@ -148,9 +155,10 @@ final class OrderCollector {
 			$this->shipping_method( $order ),
 			$order->get_status(),
 			$this->replacement_of( $order ),
-			$this->base_to_order_rate( $order, $currency, $base_currency ),
+			$to_order,
 			$this->refunds( $order, $context, $rules, $currency ),
-			$this->customer_key( $order )
+			$this->customer_key( $order ),
+			$in_force
 		);
 	}
 
@@ -234,7 +242,14 @@ final class OrderCollector {
 				null === $created ? current_time( 'Y-m-d' ) : $created->date( 'Y-m-d' ),
 				$lines,
 				$this->money( $shipping, $currency ),
-				$this->fee_reversal( $context, $rules, $lines, $this->money( $shipping, $currency ), $currency ),
+				$this->fee_reversal(
+					$context,
+					$rules,
+					$lines,
+					$this->money( $shipping, $currency ),
+					$this->money( abs( (float) $refund->get_total() ), $currency ),
+					$currency
+				),
 				$this->money( abs( (float) $refund->get_meta( self::RETURN_COST_META ) ), $currency )
 			);
 		}
@@ -253,10 +268,11 @@ final class OrderCollector {
 	 * @param list<FeeRule>            $rules    Rules in force.
 	 * @param list<RefundItemSnapshot> $lines    Lines being refunded.
 	 * @param Money                    $shipping Shipping being refunded.
+	 * @param Money                    $returned Everything given back, tax included.
 	 * @param string                   $currency Order currency.
 	 * @return Money
 	 */
-	private function fee_reversal( OrderContext $context, array $rules, array $lines, Money $shipping, string $currency ): Money {
+	private function fee_reversal( OrderContext $context, array $rules, array $lines, Money $shipping, Money $returned, string $currency ): Money {
 		$policy = RefundFeePolicy::tryFrom( (string) Settings::get( 'refund_fee_policy' ) )
 			?? RefundFeePolicy::RETAINED;
 
@@ -274,6 +290,12 @@ final class OrderCollector {
 
 		foreach ( $lines as $line ) {
 			$refunded = $refunded->add( $line->amount );
+		}
+
+		// Like against like: a fee taken on the money that moved is given back
+		// on the money that moved, tax included.
+		if ( FeeBase::AMOUNT_PAID === $rule->base ) {
+			$refunded = $returned;
 		}
 
 		$base = $context->base( $rule->base );
@@ -373,7 +395,8 @@ final class OrderCollector {
 			$this->customer_roles( (int) $order->get_customer_id() ),
 			array_values( array_unique( $product_ids ) ),
 			array_values( array_unique( $variation_ids ) ),
-			array_values( array_unique( $category_ids ) )
+			array_values( array_unique( $category_ids ) ),
+			$this->money( (float) $order->get_total(), $currency )
 		);
 	}
 

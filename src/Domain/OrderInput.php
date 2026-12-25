@@ -40,6 +40,7 @@ final class OrderInput {
 	 * @param int                  $base_to_order_rate_scaled Rate converting base-currency costs into the order currency.
 	 * @param list<RefundSnapshot> $refunds                 Refunds read from WooCommerce, without unit costs yet.
 	 * @param string               $customer_key            Identity customer reports group on; see CustomerKey.
+	 * @param list<FeeRule>        $fee_rules               Rules this order was priced with, to be kept with it.
 	 */
 	public function __construct(
 		public readonly int $order_id,
@@ -60,7 +61,8 @@ final class OrderInput {
 		public readonly ?int $replacement_of_order_id = null,
 		public readonly int $base_to_order_rate_scaled = 1000000000000,
 		public readonly array $refunds = array(),
-		public readonly string $customer_key = ''
+		public readonly string $customer_key = '',
+		public readonly array $fee_rules = array()
 	) {
 	}
 }

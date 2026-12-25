@@ -3,7 +3,7 @@
  * Plugin Name:       OxyProfit – Real Profit for WooCommerce
  * Plugin URI:        https://oxywp.com/plugins/oxyprofit-for-woocommerce/
  * Description:       Know your real profit before you sell. Cost of goods, fees, shipping and refunds turned into a reproducible profit figure for every order, product and category.
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -27,7 +27,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '0.2.0';
+const VERSION     = '0.2.1';
 const PLUGIN_FILE = __FILE__;
 const MIN_PHP     = '8.1';
 const MIN_WC      = '9.0';
@@ -180,3 +180,4 @@ register_activation_hook( __FILE__, array( Plugin::class, 'activate' ) );
 // Deactivation stops the scheduled work and nothing else: the tables and every
 // figure in them stay exactly where they are.
 register_deactivation_hook( __FILE__, array( Integration\Scheduler::class, 'unschedule' ) );
+register_deactivation_hook( __FILE__, array( Service\RuleBackfill::class, 'unschedule' ) );

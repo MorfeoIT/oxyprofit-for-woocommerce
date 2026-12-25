@@ -58,11 +58,13 @@ final class Costs {
 	 * @param CatalogueRepository   $catalogue Products next to their costs.
 	 * @param CostHistoryRepository $costs     Cost storage.
 	 * @param CostImportService     $importer  Applies a parsed file.
+	 * @param CostRules             $rules     Draws the tab of the per-order costs.
 	 */
 	public function __construct(
 		private readonly CatalogueRepository $catalogue,
 		private readonly CostHistoryRepository $costs,
-		private readonly CostImportService $importer
+		private readonly CostImportService $importer,
+		private readonly CostRules $rules
 	) {
 	}
 
@@ -114,6 +116,10 @@ final class Costs {
 		$this->tab_nav( $tab );
 
 		switch ( $tab ) {
+			case CostRules::TAB:
+				$this->rules->render();
+				break;
+
 			case 'import':
 				$this->import_tab();
 				break;
@@ -139,7 +145,13 @@ final class Costs {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Choosing a tab is a read.
 		$asked = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( (string) $_GET['tab'] ) ) : 'products';
 
-		return in_array( $asked, array( 'products', 'import', 'history' ), true ) ? $asked : 'products';
+		$tabs = array( 'products', 'import', 'history' );
+
+		if ( CostRules::is_visible() ) {
+			$tabs[] = CostRules::TAB;
+		}
+
+		return in_array( $asked, $tabs, true ) ? $asked : 'products';
 	}
 
 	/**
@@ -149,10 +161,13 @@ final class Costs {
 	 * @return void
 	 */
 	private function tab_nav( string $current ): void {
-		$tabs = array(
-			'products' => __( 'Product costs', 'oxyprofit-for-woocommerce' ),
-			'import'   => __( 'Import and export', 'oxyprofit-for-woocommerce' ),
-		);
+		$tabs = array( 'products' => __( 'Product costs', 'oxyprofit-for-woocommerce' ) );
+
+		if ( CostRules::is_visible() ) {
+			$tabs[ CostRules::TAB ] = __( 'Fees and shipping', 'oxyprofit-for-woocommerce' );
+		}
+
+		$tabs['import'] = __( 'Import and export', 'oxyprofit-for-woocommerce' );
 
 		echo '<nav class="nav-tab-wrapper">';
 

@@ -66,6 +66,19 @@ final class CostRuleRepository {
 			return self::$cache;
 		}
 
+		self::$cache = array_values(
+			array_filter( $this->all(), static fn ( FeeRule $rule ): bool => $rule->enabled )
+		);
+
+		return self::$cache;
+	}
+
+	/**
+	 * Every rule, the ones switched off included, oldest first.
+	 *
+	 * @return list<FeeRule>
+	 */
+	public function all(): array {
 		global $wpdb;
 
 		$table = Tables::name( Tables::COST_RULES );
@@ -75,7 +88,7 @@ final class CostRuleRepository {
 			"SELECT id, rule_type, label, percentage_bp, fixed_minor, currency, fee_base,
 				conditions, priority, stackable, enabled
 			 FROM {$table}
-			 WHERE enabled = 1",
+			 ORDER BY id ASC",
 			ARRAY_A
 		);
 
@@ -89,9 +102,23 @@ final class CostRuleRepository {
 			}
 		}
 
-		self::$cache = $rules;
-
 		return $rules;
+	}
+
+	/**
+	 * One rule, or null when there is none with that id.
+	 *
+	 * @param int $rule_id Rule to read.
+	 * @return FeeRule|null
+	 */
+	public function find( int $rule_id ): ?FeeRule {
+		foreach ( $this->all() as $rule ) {
+			if ( $rule->id === $rule_id ) {
+				return $rule;
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -105,6 +132,8 @@ final class CostRuleRepository {
 		global $wpdb;
 
 		self::$cache = null;
+
+		$before = $rule->id > 0 ? $this->find( $rule->id ) : null;
 
 		$now = current_time( 'mysql', true );
 
@@ -134,7 +163,7 @@ final class CostRuleRepository {
 				return 0;
 			}
 
-			$this->audit?->record( AuditLogger::COST_RULE, $rule->id, 'update', null, $data, '', $user_id );
+			$this->audit?->record( AuditLogger::COST_RULE, $rule->id, 'update', $before?->to_array(), $data, '', $user_id );
 
 			return $rule->id;
 		}
@@ -170,6 +199,8 @@ final class CostRuleRepository {
 
 		self::$cache = null;
 
+		$before = $this->find( $rule_id );
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table with no core API.
 		$deleted = $wpdb->delete( Tables::name( Tables::COST_RULES ), array( 'id' => $rule_id ), array( '%d' ) );
 
@@ -177,7 +208,7 @@ final class CostRuleRepository {
 			return false;
 		}
 
-		$this->audit?->record( AuditLogger::COST_RULE, $rule_id, 'delete' );
+		$this->audit?->record( AuditLogger::COST_RULE, $rule_id, 'delete', $before?->to_array() );
 
 		return true;
 	}

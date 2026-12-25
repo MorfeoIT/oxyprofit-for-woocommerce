@@ -61,10 +61,16 @@ final class OrderCalculator {
 	 * Safe to call repeatedly: the ledger rejects events it already holds, and
 	 * the totals are rebuilt rather than incremented.
 	 *
-	 * @param int $order_id Order to calculate.
+	 * The fee rules are the ones the order was first priced with: a rule written
+	 * today says nothing about a sale made last month, and an old order passes
+	 * through here every time its status changes. Only a merchant asking for it
+	 * reprices the past; see RuleBackfill.
+	 *
+	 * @param int  $order_id    Order to calculate.
+	 * @param bool $todays_rules Whether to price it with today's rules instead of its own.
 	 * @return ProfitResult|null Null when the order cannot be read.
 	 */
-	public function calculate( int $order_id ): ?ProfitResult {
+	public function calculate( int $order_id, bool $todays_rules = false ): ?ProfitResult {
 		$order = wc_get_order( $order_id );
 
 		if ( ! $order instanceof WC_Order ) {
@@ -80,7 +86,8 @@ final class OrderCalculator {
 		self::$in_progress[ $order_id ] = true;
 
 		try {
-			$input    = $this->collector->collect( $order );
+			$frozen   = $todays_rules ? null : $this->repository->fee_rules( $order_id );
+			$input    = $this->collector->collect( $order, $frozen );
 			$snapshot = $this->factory->create( $input );
 			$result   = $this->engine->calculate( $snapshot );
 
@@ -110,7 +117,8 @@ final class OrderCalculator {
 				$input->country,
 				$input->payment_method,
 				$input->shipping_method,
-				$input->customer_key
+				$input->customer_key,
+				$input->fee_rules
 			);
 
 			$this->attribute_replacement( $order, $snapshot );

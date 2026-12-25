@@ -19,7 +19,7 @@ is what happened, once, and the integration checks caught it.
 | `icon-128x128.png` | 128 × 128 | plugin card on wordpress.org | present |
 | `banner-772x250.png` | 772 × 250 | plugin page header | present |
 | `banner-1544x500.png` | 1544 × 500 | plugin page header, high-density | present |
-| `screenshot-1.png` … `screenshot-5.png` | any, kept consistent | plugin page gallery | present |
+| `screenshot-1.png` … `screenshot-6.png` | any, kept consistent | plugin page gallery | present |
 
 ## The icons
 

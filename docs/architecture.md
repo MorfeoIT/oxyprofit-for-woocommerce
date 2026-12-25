@@ -80,8 +80,9 @@ same conceptual boundaries. The mapping is one-to-one.
 
 1. WooCommerce fires a status transition into a relevant status.
 2. `OrderCollector` builds a plain input DTO from the CRUD API — no `$wpdb`.
-3. `CostEngine` resolves unit costs and matching fee rules **for the cost date** and
-   produces an `OrderSnapshot`.
+3. `CostEngine` resolves unit costs **for the cost date** and produces an
+   `OrderSnapshot`. Fee rules are the ones the order was first counted with, read back
+   from its own snapshot; a new order takes the ones in force.
 4. The snapshot is persisted first. It is the record of what the engine was told.
 5. `ProfitEngine` turns the snapshot into a list of `LedgerEvent`s. Pure function.
 6. `LedgerRepository` appends them; duplicates are rejected by the unique
