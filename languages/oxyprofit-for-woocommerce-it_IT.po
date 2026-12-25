@@ -1,0 +1,942 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OxyProfit – Real Profit for WooCommerce 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oxyprofit-for-woocommerce\n"
+"Language: it_IT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-25T16:43:12+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: it_IT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: oxyprofit-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: oxyprofit-for-woocommerce.php
+msgid "OxyProfit – Real Profit for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: oxyprofit-for-woocommerce.php
+msgid "https://oxywp.com/plugins/oxyprofit-for-woocommerce/"
+msgstr ""
+
+#. Description of the plugin
+#: oxyprofit-for-woocommerce.php
+msgid "Know your real profit before you sell. Cost of goods, fees, shipping and refunds turned into a reproducible profit figure for every order, product and category."
+msgstr "Sai qual è il tuo profitto vero prima di vendere. Costo del venduto, commissioni, spedizioni e rimborsi diventano un profitto rifacibile per ogni ordine, prodotto e categoria."
+
+#. Author of the plugin
+#: oxyprofit-for-woocommerce.php
+msgid "Oxysoft"
+msgstr ""
+
+#. Author URI of the plugin
+#: oxyprofit-for-woocommerce.php
+msgid "https://oxysoft.it/"
+msgstr ""
+
+#: oxyprofit-for-woocommerce.php:129
+msgid "OxyProfit for WooCommerce needs PHP 8.1 or later and WooCommerce 9.0 or later."
+msgstr "OxyProfit for WooCommerce ha bisogno di PHP 8.1 o successivo e WooCommerce 9.0 o successivo."
+
+#: oxyprofit-for-woocommerce.php:130
+msgid "OxyProfit for WooCommerce needs WooCommerce to be installed and active."
+msgstr "OxyProfit for WooCommerce ha bisogno che WooCommerce sia installato e attivo."
+
+#: src/Admin/Costs.php:88
+#: src/Admin/Costs.php:89
+#: src/Admin/Costs.php:111
+#: src/Admin/OrderProfitMetabox.php:132
+msgid "Costs"
+msgstr "Costi"
+
+#: src/Admin/Costs.php:105
+msgid "You are not allowed to see costs."
+msgstr "Non hai il permesso di vedere i costi."
+
+#: src/Admin/Costs.php:153
+msgid "Product costs"
+msgstr "Costi dei prodotti"
+
+#: src/Admin/Costs.php:154
+msgid "Import and export"
+msgstr "Importazione ed esportazione"
+
+#: src/Admin/Costs.php:177
+msgid "History"
+msgstr "Storico"
+
+#: src/Admin/Costs.php:205
+msgid "No product matches this filter."
+msgstr "Nessun prodotto corrisponde a questo filtro."
+
+#: src/Admin/Costs.php:223
+#: src/Admin/Costs.php:592
+#: src/Admin/Dashboard.php:336
+#: src/Admin/Reports.php:319
+msgid "Product"
+msgstr "Prodotto"
+
+#: src/Admin/Costs.php:224
+msgid "SKU"
+msgstr "SKU"
+
+#: src/Admin/Costs.php:225
+msgid "Price"
+msgstr "Prezzo"
+
+#: src/Admin/Costs.php:226
+#: src/Admin/Costs.php:313
+#: src/Admin/Costs.php:682
+msgid "Unit cost"
+msgstr "Costo unitario"
+
+#: src/Admin/Costs.php:227
+#: src/Admin/Dashboard.php:152
+#: src/Admin/Dashboard.php:338
+#: src/Admin/OrderProfitMetabox.php:217
+#: src/Admin/OrderProfitMetabox.php:226
+#: src/Admin/Reports.php:267
+#: src/Admin/Reports.php:329
+#: src/Admin/Reports.php:396
+msgid "Margin"
+msgstr "Margine"
+
+#: src/Admin/Costs.php:228
+msgid "In force since"
+msgstr "In vigore dal"
+
+#: src/Admin/Costs.php:241
+msgid "Changes take effect from"
+msgstr "Le modifiche valgono dal"
+
+#: src/Admin/Costs.php:249
+msgid "Save costs"
+msgstr "Salva i costi"
+
+#: src/Admin/Costs.php:253
+msgid "Empty fields are left alone. A new cost never changes an order that has already been counted."
+msgstr "I campi vuoti si lasciano stare. Un costo nuovo non cambia mai un ordine già conteggiato."
+
+#: src/Admin/Costs.php:324
+msgid "No cost of its own, so the parent product's cost applies."
+msgstr "Non ha un costo suo, quindi vale il costo del prodotto padre."
+
+#: src/Admin/Costs.php:325
+msgid "inherited"
+msgstr "ereditato"
+
+#: src/Admin/Costs.php:330
+msgid "No cost recorded: orders for this product report an upper bound, not a profit."
+msgstr "Nessun costo registrato: per questo prodotto gli ordini riportano una stima per eccesso, non un profitto."
+
+#: src/Admin/Costs.php:359
+msgid "Name or SKU"
+msgstr "Nome o SKU"
+
+#: src/Admin/Costs.php:376
+msgid "All products"
+msgstr "Tutti i prodotti"
+
+#: src/Admin/Costs.php:377
+msgid "Without a cost"
+msgstr "Senza costo"
+
+#: src/Admin/Costs.php:378
+msgid "With a cost"
+msgstr "Con un costo"
+
+#: src/Admin/Costs.php:396
+msgid "as they were on"
+msgstr "come erano il"
+
+#: src/Admin/Costs.php:400
+msgid "Filter"
+msgstr "Filtra"
+
+#. translators: %s: number of products.
+#: src/Admin/Costs.php:410
+#, php-format
+msgid "%s product has no cost recorded, so its orders report an upper bound rather than a profit."
+msgid_plural "%s products have no cost recorded, so their orders report an upper bound rather than a profit."
+msgstr[0] "%s prodotto non ha nessun costo registrato, quindi i suoi ordini riportano una stima per eccesso invece di un profitto."
+msgstr[1] "%s prodotti non hanno nessun costo registrato, quindi i loro ordini riportano una stima per eccesso invece di un profitto."
+
+#: src/Admin/Costs.php:428
+msgid "Show them"
+msgstr "Mostrali"
+
+#: src/Admin/Costs.php:445
+msgid "Export"
+msgstr "Esporta"
+
+#: src/Admin/Costs.php:447
+msgid "The export is the import template: every product and variation, with the cost already recorded where there is one. Fill in the blanks, upload it back."
+msgstr "L'esportazione è il modello per l'importazione: ogni prodotto e ogni variante, col costo già scritto dove c'è. Riempi i vuoti e ricaricalo."
+
+#: src/Admin/Costs.php:457
+msgid "Download the cost file"
+msgstr "Scarica il file dei costi"
+
+#: src/Admin/Costs.php:462
+msgid "You do not have permission to export data."
+msgstr "Non hai il permesso di esportare i dati."
+
+#: src/Admin/Costs.php:473
+msgid "Import"
+msgstr "Importazione"
+
+#: src/Admin/Costs.php:478
+msgid "A CSV whose first line names the columns. Accepted columns:"
+msgstr "Un CSV la cui prima riga dà il nome alle colonne. Colonne accettate:"
+
+#: src/Admin/Costs.php:480
+msgid "A row needs a sku or a product_id, and a cost."
+msgstr "Una riga ha bisogno di uno sku o di un product_id, e di un costo."
+
+#: src/Admin/Costs.php:481
+msgid "Comma, semicolon or tab: whichever the file uses."
+msgstr "Virgola, punto e virgola o tabulazione: quello che usa il file."
+
+#: src/Admin/Costs.php:482
+msgid "effective_from is the day the cost starts applying. Left out, it is today. Orders already counted keep the cost they were calculated with."
+msgstr "effective_from è il giorno da cui il costo comincia a valere. Se manca, è oggi. Gli ordini già conteggiati tengono il costo con cui sono stati calcolati."
+
+#. translators: %s: number of rows.
+#: src/Admin/Costs.php:489
+#, php-format
+msgid "Up to %s rows per file."
+msgstr "Fino a %s righe per file."
+
+#: src/Admin/Costs.php:505
+msgid "Show me what would change, without changing anything"
+msgstr "Mostrami cosa cambierebbe, senza cambiare niente"
+
+#: src/Admin/Costs.php:510
+msgid "Upload"
+msgstr "Carica"
+
+#: src/Admin/Costs.php:536
+msgid "That result has expired."
+msgstr "Quel risultato è scaduto."
+
+#: src/Admin/Costs.php:548
+msgid "What this file would do"
+msgstr "Cosa farebbe questo file"
+
+#: src/Admin/Costs.php:549
+msgid "What this file did"
+msgstr "Cosa ha fatto questo file"
+
+#: src/Admin/Costs.php:554
+msgid "costs would be set for the first time"
+msgstr "costi verrebbero messi per la prima volta"
+
+#: src/Admin/Costs.php:555
+msgid "costs set for the first time"
+msgstr "costi messi per la prima volta"
+
+#: src/Admin/Costs.php:557
+msgid "costs would change"
+msgstr "costi cambierebbero"
+
+#: src/Admin/Costs.php:558
+msgid "costs changed"
+msgstr "costi cambiati"
+
+#: src/Admin/Costs.php:559
+msgid "rows already say what is recorded"
+msgstr "righe dicono già quello che è registrato"
+
+#: src/Admin/Costs.php:560
+msgid "rows carry no cost and were left alone"
+msgstr "righe non portano nessun costo e sono state lasciate stare"
+
+#: src/Admin/Costs.php:561
+msgid "rows could not be used"
+msgstr "righe non si sono potute usare"
+
+#: src/Admin/Costs.php:583
+msgid "Apply these changes"
+msgstr "Applica queste modifiche"
+
+#: src/Admin/Costs.php:584
+msgid "The file is held for fifteen minutes."
+msgstr "Il file resta in attesa per quindici minuti."
+
+#: src/Admin/Costs.php:591
+msgid "Line"
+msgstr "Riga"
+
+#: src/Admin/Costs.php:593
+msgid "Cost type"
+msgstr "Tipo di costo"
+
+#: src/Admin/Costs.php:594
+#: src/Admin/Costs.php:680
+msgid "From"
+msgstr "Dal"
+
+#: src/Admin/Costs.php:595
+msgid "Before"
+msgstr "Prima"
+
+#: src/Admin/Costs.php:596
+msgid "After"
+msgstr "Dopo"
+
+#: src/Admin/Costs.php:597
+msgid "Outcome"
+msgstr "Esito"
+
+#: src/Admin/Costs.php:626
+msgid "Rows that change nothing are counted above but not listed. Every row that could not be used is listed, whatever its position."
+msgstr "Le righe che non cambiano niente sono contate qui sopra ma non elencate. Ogni riga che non si è potuta usare è elencata, in qualunque posizione sia."
+
+#: src/Admin/Costs.php:652
+msgid "No product named."
+msgstr "Nessun prodotto indicato."
+
+#. translators: 1: product name, 2: cost type.
+#: src/Admin/Costs.php:664
+#, php-format
+msgid "%1$s — %2$s"
+msgstr "%1$s — %2$s"
+
+#: src/Admin/Costs.php:676
+msgid "No cost has ever been recorded for this product."
+msgstr "Per questo prodotto non è mai stato registrato nessun costo."
+
+#: src/Admin/Costs.php:681
+msgid "Until"
+msgstr "Fino al"
+
+#: src/Admin/Costs.php:683
+msgid "Set by"
+msgstr "Messo da"
+
+#: src/Admin/Costs.php:690
+msgid "now"
+msgstr "adesso"
+
+#: src/Admin/Costs.php:710
+msgid "Back to the list"
+msgstr "Torna all'elenco"
+
+#: src/Admin/Costs.php:723
+#: src/Admin/Costs.php:808
+msgid "You are not allowed to change costs."
+msgstr "Non hai il permesso di cambiare i costi."
+
+#. translators: %s: number of costs.
+#: src/Admin/Costs.php:931
+#, php-format
+msgid "%s cost saved."
+msgid_plural "%s costs saved."
+msgstr[0] "%s costo salvato."
+msgstr[1] "%s costi salvati."
+
+#. translators: %s: number of values.
+#: src/Admin/Costs.php:944
+#, php-format
+msgid "%s value was not a cost and was left alone."
+msgid_plural "%s values were not costs and were left alone."
+msgstr[0] "%s valore non era un costo ed è stato lasciato stare."
+msgstr[1] "%s valori non erano costi e sono stati lasciati stare."
+
+#: src/Admin/Costs.php:957
+msgid "The file did not arrive. Check its size against the server upload limit."
+msgstr "Il file non è arrivato. Controlla la sua dimensione contro il limite di caricamento del server."
+
+#: src/Admin/Costs.php:958
+msgid "The file is too large."
+msgstr "Il file è troppo grande."
+
+#: src/Admin/Costs.php:959
+msgid "That is not a CSV file."
+msgstr "Quello non è un file CSV."
+
+#: src/Admin/Costs.php:960
+msgid "The held file has expired. Upload it again."
+msgstr "Il file in attesa è scaduto. Caricalo di nuovo."
+
+#: src/Admin/Costs.php:1034
+msgid "history"
+msgstr "storico"
+
+#. translators: %s: number of products.
+#: src/Admin/Costs.php:1147
+#, php-format
+msgid "%s product"
+msgid_plural "%s products"
+msgstr[0] "%s prodotto"
+msgstr[1] "%s prodotti"
+
+#: src/Admin/Costs.php:1163
+#: src/Admin/Dashboard.php:264
+#: src/Admin/OrderProfitMetabox.php:159
+#: src/Admin/Reports.php:260
+#: src/Admin/Reports.php:325
+#: src/Admin/Reports.php:392
+msgid "Cost of goods"
+msgstr "Costo del venduto"
+
+#: src/Admin/Costs.php:1164
+#: src/Admin/Dashboard.php:266
+#: src/Admin/OrderProfitMetabox.php:160
+msgid "Packaging"
+msgstr "Imballaggio"
+
+#: src/Admin/Costs.php:1165
+#: src/Admin/Dashboard.php:267
+#: src/Admin/OrderProfitMetabox.php:161
+msgid "Fulfillment"
+msgstr "Logistica"
+
+#: src/Admin/Costs.php:1166
+msgid "Other"
+msgstr "Altro"
+
+#: src/Admin/Dashboard.php:78
+#: src/Admin/Dashboard.php:79
+msgid "OxyProfit"
+msgstr "OxyProfit"
+
+#: src/Admin/Dashboard.php:95
+#: src/Admin/Reports.php:118
+msgid "You are not allowed to see profit figures."
+msgstr "Non hai il permesso di vedere i numeri del profitto."
+
+#: src/Admin/Dashboard.php:107
+#: src/Admin/Dashboard.php:337
+#: src/Admin/Reports.php:266
+#: src/Admin/Reports.php:328
+#: src/Admin/Reports.php:395
+#: src/Admin/Reports.php:462
+msgid "Profit"
+msgstr "Profitto"
+
+#: src/Admin/Dashboard.php:114
+msgid "Nothing has been calculated yet. Figures appear once orders reach a status that counts as a sale."
+msgstr "Non è stato ancora calcolato niente. I numeri compaiono quando gli ordini arrivano a uno stato che conta come vendita."
+
+#: src/Admin/Dashboard.php:146
+#: src/Admin/Dashboard.php:300
+#: src/Admin/OrderProfitMetabox.php:139
+msgid "Contribution profit"
+msgstr "Profitto di contribuzione"
+
+#: src/Admin/Dashboard.php:157
+#: src/Admin/OrderProfitMetabox.php:118
+#: src/Admin/Reports.php:256
+#: src/Admin/Reports.php:321
+#: src/Admin/Reports.php:388
+msgid "Net revenue"
+msgstr "Ricavo netto"
+
+#: src/Admin/Dashboard.php:162
+#: src/Admin/Reports.php:46
+msgid "Orders"
+msgstr "Ordini"
+
+#: src/Admin/Dashboard.php:213
+msgid "Profit per day"
+msgstr "Profitto al giorno"
+
+#: src/Admin/Dashboard.php:219
+msgid "Daily contribution profit"
+msgstr "Profitto di contribuzione giornaliero"
+
+#: src/Admin/Dashboard.php:260
+#: src/Admin/Reports.php:454
+msgid "Revenue"
+msgstr "Ricavo"
+
+#: src/Admin/Dashboard.php:261
+msgid "Discounts"
+msgstr "Sconti"
+
+#: src/Admin/Dashboard.php:262
+#: src/Admin/Reports.php:49
+#: src/Admin/Reports.php:265
+msgid "Refunds"
+msgstr "Rimborsi"
+
+#: src/Admin/Dashboard.php:263
+msgid "Shipping charged"
+msgstr "Spedizione fatturata"
+
+#: src/Admin/Dashboard.php:265
+#: src/Admin/Reports.php:459
+msgid "Cost written back"
+msgstr "Costo riaccreditato"
+
+#: src/Admin/Dashboard.php:268
+#: src/Admin/Reports.php:261
+msgid "Shipping paid"
+msgstr "Spedizione pagata"
+
+#: src/Admin/Dashboard.php:269
+#: src/Admin/Reports.php:262
+msgid "Payment fees"
+msgstr "Commissioni di pagamento"
+
+#: src/Admin/Dashboard.php:270
+msgid "Marketplace fees"
+msgstr "Commissioni di marketplace"
+
+#: src/Admin/Dashboard.php:271
+msgid "Affiliate fees"
+msgstr "Commissioni di affiliazione"
+
+#: src/Admin/Dashboard.php:272
+#: src/Admin/OrderProfitMetabox.php:166
+msgid "Advertising"
+msgstr "Pubblicità"
+
+#: src/Admin/Dashboard.php:273
+#: src/Admin/OrderProfitMetabox.php:167
+msgid "Other costs"
+msgstr "Altri costi"
+
+#: src/Admin/Dashboard.php:277
+msgid "Where the money went"
+msgstr "Dove sono finiti i soldi"
+
+#: src/Admin/Dashboard.php:316
+msgid "Making the most"
+msgstr "Chi rende di più"
+
+#: src/Admin/Dashboard.php:318
+msgid "Losing money"
+msgstr "Chi perde soldi"
+
+#: src/Admin/Dashboard.php:320
+msgid "Nothing in this range sold at a loss."
+msgstr "In questo periodo non è stato venduto niente in perdita."
+
+#. translators: %d: number of orders.
+#: src/Admin/Dashboard.php:381
+#, php-format
+msgid "%d order in this range is missing a cost or has another problem, so the profit above is an upper bound."
+msgid_plural "%d orders in this range are missing a cost or have another problem, so the profit above is an upper bound."
+msgstr[0] "%d ordine di questo periodo ha un costo mancante o un altro problema, quindi il profitto qui sopra è una stima per eccesso."
+msgstr[1] "%d ordini di questo periodo hanno un costo mancante o un altro problema, quindi il profitto qui sopra è una stima per eccesso."
+
+#: src/Admin/Health.php:84
+#: src/Admin/Health.php:85
+#: src/Admin/Health.php:105
+msgid "Health"
+msgstr "Salute"
+
+#: src/Admin/Health.php:99
+msgid "You are not allowed to see this."
+msgstr "Non hai il permesso di vedere questo."
+
+#: src/Admin/Health.php:126
+msgid "Every check passed. The figures agree with the events behind them."
+msgstr "Tutti i controlli sono passati. I numeri concordano con gli eventi che ci stanno dietro."
+
+#: src/Admin/Health.php:135
+msgid "Nothing disagrees. There are things worth knowing about below, but no figure contradicts another."
+msgstr "Non c'è niente che stoni. Qui sotto ci sono cose che vale la pena sapere, ma nessun numero ne contraddice un altro."
+
+#. translators: %s: number of rows.
+#: src/Admin/Health.php:149
+#, php-format
+msgid "%s row does not agree with the events behind it. The figures on the other screens are not to be trusted until this is fixed."
+msgid_plural "%s rows do not agree with the events behind them. The figures on the other screens are not to be trusted until this is fixed."
+msgstr[0] "%s riga non concorda con gli eventi che ci stanno dietro. Dei numeri delle altre schermate non ci si può fidare finché non è sistemata."
+msgstr[1] "%s righe non concordano con gli eventi che ci stanno dietro. Dei numeri delle altre schermate non ci si può fidare finché non sono sistemate."
+
+#: src/Admin/Health.php:169
+msgid "Orders match their events"
+msgstr "Gli ordini corrispondono ai loro eventi"
+
+#: src/Admin/Health.php:170
+msgid "Lines add up to their order"
+msgstr "Le righe sommano al loro ordine"
+
+#: src/Admin/Health.php:171
+msgid "Daily totals match their events"
+msgstr "I totali giornalieri corrispondono ai loro eventi"
+
+#: src/Admin/Health.php:172
+msgid "Customers match their orders"
+msgstr "I clienti corrispondono ai loro ordini"
+
+#: src/Admin/Health.php:173
+msgid "Sales that were never calculated"
+msgstr "Vendite mai calcolate"
+
+#: src/Admin/Health.php:174
+msgid "Days waiting to be rebuilt"
+msgstr "Giorni in attesa di essere ricostruiti"
+
+#: src/Admin/Health.php:175
+msgid "Orders with a missing cost"
+msgstr "Ordini con un costo mancante"
+
+#: src/Admin/Health.php:176
+msgid "Orders from an older calculation"
+msgstr "Ordini da un calcolo più vecchio"
+
+#: src/Admin/Health.php:180
+msgid "Check"
+msgstr "Controllo"
+
+#: src/Admin/Health.php:181
+msgid "Result"
+msgstr "Risultato"
+
+#: src/Admin/Health.php:182
+msgid "Where to look"
+msgstr "Dove guardare"
+
+#: src/Admin/Health.php:190
+msgid "passed"
+msgstr "passato"
+
+#. translators: %s: number of rows.
+#: src/Admin/Health.php:197
+#, php-format
+msgid "%s row"
+msgid_plural "%s rows"
+msgstr[0] "%s riga"
+msgstr[1] "%s righe"
+
+#: src/Admin/Health.php:237
+msgid "Putting it right"
+msgstr "Come si rimette a posto"
+
+#: src/Admin/Health.php:242
+msgid "Both of these are ordinary work done on purpose: they recalculate from the orders and the events, and neither edits a figure by hand."
+msgstr "Tutte e due sono lavoro ordinario fatto apposta: ricalcolano dagli ordini e dagli eventi, e nessuna delle due corregge un numero a mano."
+
+#. translators: %s: number of orders.
+#: src/Admin/Health.php:252
+#, php-format
+msgid "Calculate the next %s orders"
+msgstr "Calcola i prossimi %s ordini"
+
+#: src/Admin/Health.php:256
+msgid "Nothing is waiting."
+msgstr "Non c'è niente in attesa."
+
+#. translators: %s: number of orders.
+#: src/Admin/Health.php:259
+#, php-format
+msgid "%s sale has never been through the engine."
+msgid_plural "%s sales have never been through the engine."
+msgstr[0] "%s vendita non è mai passata dal motore di calcolo."
+msgstr[1] "%s vendite non sono mai passate dal motore di calcolo."
+
+#: src/Admin/Health.php:267
+msgid "Queue a full rebuild of the totals"
+msgstr "Metti in coda una ricostruzione completa dei totali"
+
+#: src/Admin/Health.php:269
+msgid "Some daily totals disagree with their events. A rebuild recomputes them from the ledger."
+msgstr "Qualche totale giornaliero non concorda con i suoi eventi. Una ricostruzione li ricalcola dal registro."
+
+#: src/Admin/Health.php:270
+msgid "Recomputes every day from the ledger. Safe at any time; it runs in the background."
+msgstr "Ricalcola ogni giorno dal registro. Si può fare in qualsiasi momento; gira in sottofondo."
+
+#: src/Admin/Health.php:309
+msgid "available"
+msgstr "disponibile"
+
+#: src/Admin/Health.php:310
+msgid "missing — background work falls back to WP-Cron"
+msgstr "assente: il lavoro in sottofondo ricade su WP-Cron"
+
+#: src/Admin/Health.php:313
+msgid "Plugin version"
+msgstr "Versione del plugin"
+
+#: src/Admin/Health.php:314
+msgid "Edition"
+msgstr "Edizione"
+
+#: src/Admin/Health.php:315
+msgid "Database schema"
+msgstr "Schema del database"
+
+#: src/Admin/Health.php:316
+msgid "Capability set"
+msgstr "Insieme dei permessi"
+
+#: src/Admin/Health.php:317
+msgid "REST namespace"
+msgstr "Namespace REST"
+
+#: src/Admin/Health.php:318
+msgid "Reporting currency"
+msgstr "Valuta dei report"
+
+#: src/Admin/Health.php:319
+msgid "Site timezone"
+msgstr "Fuso orario del sito"
+
+#: src/Admin/Health.php:320
+msgid "Action Scheduler"
+msgstr "Action Scheduler"
+
+#: src/Admin/Health.php:324
+msgid "Environment"
+msgstr "Ambiente"
+
+#: src/Admin/Health.php:343
+#: src/Admin/Health.php:366
+msgid "You are not allowed to do that."
+msgstr "Non hai il permesso di farlo."
+
+#. translators: %s: number of orders.
+#: src/Admin/Health.php:393
+#, php-format
+msgid "%s order calculated."
+msgid_plural "%s orders calculated."
+msgstr[0] "%s ordine calcolato."
+msgstr[1] "%s ordini calcolati."
+
+#. translators: %s: number of days.
+#: src/Admin/Health.php:406
+#, php-format
+msgid "%s day queued. The totals are rebuilt in the background."
+msgid_plural "%s days queued. The totals are rebuilt in the background."
+msgstr[0] "%s giorno messo in coda. I totali vengono ricostruiti in sottofondo."
+msgstr[1] "%s giorni messi in coda. I totali vengono ricostruiti in sottofondo."
+
+#: src/Admin/OrderProfitMetabox.php:72
+msgid "Profit breakdown"
+msgstr "Scomposizione del profitto"
+
+#: src/Admin/OrderProfitMetabox.php:104
+msgid "Not calculated yet. Profit is worked out when the order reaches a status that counts as a sale."
+msgstr "Non ancora calcolato. Il profitto si calcola quando l'ordine arriva a uno stato che conta come vendita."
+
+#: src/Admin/OrderProfitMetabox.php:162
+msgid "Shipping"
+msgstr "Spedizione"
+
+#: src/Admin/OrderProfitMetabox.php:163
+msgid "Payment fee"
+msgstr "Commissione di pagamento"
+
+#: src/Admin/OrderProfitMetabox.php:164
+msgid "Marketplace fee"
+msgstr "Commissione di marketplace"
+
+#: src/Admin/OrderProfitMetabox.php:165
+msgid "Affiliate fee"
+msgstr "Commissione di affiliazione"
+
+#: src/Admin/OrderProfitMetabox.php:218
+msgid "— not defined, because there is no net revenue to measure against."
+msgstr "— non definito, perché non c'è nessun ricavo netto su cui misurarlo."
+
+#: src/Admin/OrderProfitMetabox.php:239
+msgid "A product had no cost recorded, so this profit is an upper bound."
+msgstr "Un prodotto non aveva nessun costo registrato, quindi questo profitto è una stima per eccesso."
+
+#: src/Admin/OrderProfitMetabox.php:240
+msgid "Refunds exceed revenue on this order."
+msgstr "Su questo ordine i rimborsi superano il ricavo."
+
+#: src/Admin/OrderProfitMetabox.php:241
+msgid "This is a replacement; its costs belong to the original sale."
+msgstr "Questa è una sostituzione; i suoi costi appartengono alla vendita originale."
+
+#: src/Admin/OrderProfitMetabox.php:242
+msgid "No exchange rate was available, so the reporting figures are at parity."
+msgstr "Non c'era nessun cambio disponibile, quindi i numeri dei report sono alla pari."
+
+#: src/Admin/OrderProfitMetabox.php:272
+msgid "Ledger events"
+msgstr "Eventi del registro"
+
+#: src/Admin/RangePicker.php:75
+msgid "Last 7 days"
+msgstr "Ultimi 7 giorni"
+
+#: src/Admin/RangePicker.php:76
+msgid "Last 30 days"
+msgstr "Ultimi 30 giorni"
+
+#: src/Admin/RangePicker.php:77
+msgid "Last 90 days"
+msgstr "Ultimi 90 giorni"
+
+#: src/Admin/RangePicker.php:78
+msgid "Last 12 months"
+msgstr "Ultimi 12 mesi"
+
+#: src/Admin/Reports.php:47
+msgid "Products"
+msgstr "Prodotti"
+
+#: src/Admin/Reports.php:48
+msgid "Categories"
+msgstr "Categorie"
+
+#: src/Admin/Reports.php:103
+#: src/Admin/Reports.php:104
+msgid "Reports"
+msgstr "Report"
+
+#: src/Admin/Reports.php:126
+msgid "Profit reports"
+msgstr "Report del profitto"
+
+#: src/Admin/Reports.php:229
+msgid "Export CSV"
+msgstr "Esporta CSV"
+
+#: src/Admin/Reports.php:253
+#: src/Admin/Reports.php:452
+msgid "Order"
+msgstr "Ordine"
+
+#: src/Admin/Reports.php:254
+#: src/Admin/Reports.php:453
+msgid "Date"
+msgstr "Data"
+
+#: src/Admin/Reports.php:255
+msgid "Status"
+msgstr "Stato"
+
+#: src/Admin/Reports.php:320
+#: src/Admin/Reports.php:387
+msgid "Units"
+msgstr "Pezzi"
+
+#: src/Admin/Reports.php:361
+msgid "Product figures are dated by the day of the sale, so a refund shows up on the day the order was placed, not the day the money went back."
+msgstr "I numeri dei prodotti portano la data del giorno della vendita, quindi un rimborso compare nel giorno in cui è stato fatto l'ordine, non nel giorno in cui i soldi sono tornati indietro."
+
+#: src/Admin/Reports.php:386
+msgid "Category"
+msgstr "Categoria"
+
+#: src/Admin/Reports.php:424
+msgid "A product in two categories counts its profit under both, so these rows add up to more than the store total."
+msgstr "Un prodotto che sta in due categorie conta il suo profitto sotto tutte e due, quindi queste righe sommate danno più del totale del negozio."
+
+#: src/Admin/Reports.php:444
+msgid "Nothing was refunded in this range."
+msgstr "In questo periodo non è stato rimborsato niente."
+
+#: src/Admin/Reports.php:455
+msgid "Refunded"
+msgstr "Rimborsato"
+
+#: src/Admin/Reports.php:491
+msgid "Cost written back is the part of the cost of goods recovered because the item came back saleable. A refund without a return recovers nothing."
+msgstr "Il costo riaccreditato è la parte di costo del venduto recuperata perché l'articolo è tornato indietro vendibile. Un rimborso senza reso non recupera niente."
+
+#. translators: %s: number of orders.
+#: src/Admin/Reports.php:542
+#, php-format
+msgid "%s order"
+msgid_plural "%s orders"
+msgstr[0] "%s ordine"
+msgstr[1] "%s ordini"
+
+#: src/Admin/ReportTable.php:96
+msgid "Nothing in this range yet."
+msgstr "In questo periodo non c'è ancora niente."
+
+#: src/Export/CsvExporter.php:169
+msgid "You are not allowed to export data."
+msgstr "Non hai il permesso di esportare i dati."
+
+#: src/Export/CsvExporter.php:177
+msgid "Unknown report."
+msgstr "Report sconosciuto."
+
+#: src/Export/CsvExporter.php:183
+msgid "You are not allowed to export this."
+msgstr "Non hai il permesso di esportare questo."
+
+#: src/Export/CsvExporter.php:189
+#: src/Rest/ReportsController.php:380
+msgid "That is not a date range."
+msgstr "Quello non è un intervallo di date."
+
+#: src/Export/CsvExporter.php:194
+msgid "Too many exports in a short time. Try again in a few minutes."
+msgstr "Troppe esportazioni in poco tempo. Riprova fra qualche minuto."
+
+#: src/Integration/PrivacyEraser.php:60
+msgid "OxyProfit customer figures"
+msgstr "Numeri sui clienti di OxyProfit"
+
+#: src/Integration/PrivacyEraser.php:101
+msgid "Profit figures for this customer were kept as financial records, but they are no longer linked to this person."
+msgstr "I numeri di profitto di questo cliente sono stati tenuti come scritture contabili, ma non sono più collegati a questa persona."
+
+#. translators: %d: number of days still to rebuild.
+#: src/Integration/Scheduler.php:112
+#, php-format
+msgid "%d day of figures is still being rebuilt in the background. Reload this page in a moment; nothing is lost, and the totals below will include it once it is done."
+msgid_plural "%d days of figures are still being rebuilt in the background. Reload this page in a moment; nothing is lost, and the totals below will include them once it is done."
+msgstr[0] "%d giorno di numeri è ancora in ricostruzione in sottofondo. Ricarica questa pagina fra un momento; non si perde niente, e i totali qui sotto lo comprenderanno appena è finito."
+msgstr[1] "%d giorni di numeri sono ancora in ricostruzione in sottofondo. Ricarica questa pagina fra un momento; non si perde niente, e i totali qui sotto li comprenderanno appena è finito."
+
+#: src/Rest/ReportsController.php:76
+msgid "First day of the range, YYYY-MM-DD."
+msgstr "Primo giorno del periodo, AAAA-MM-GG."
+
+#: src/Rest/ReportsController.php:83
+msgid "Last day of the range, YYYY-MM-DD."
+msgstr "Ultimo giorno del periodo, AAAA-MM-GG."
+
+#: src/Rest/ReportsController.php:93
+msgid "How many rows."
+msgstr "Quante righe."
+
+#: src/Rest/ReportsController.php:143
+msgid "Order id."
+msgstr "Id dell'ordine."
+
+#: src/Rest/ReportsController.php:315
+msgid "That order has no profit figures."
+msgstr "Quell'ordine non ha numeri di profitto."
+
+#: src/Service/IntegrityChecker.php:94
+msgid "Every order must equal the sum of the events behind it."
+msgstr "Ogni ordine deve essere uguale alla somma degli eventi che ci stanno dietro."
+
+#: src/Service/IntegrityChecker.php:141
+msgid "The lines of an order must add up to the order, shipping aside."
+msgstr "Le righe di un ordine sommate devono dare l'ordine, spedizione a parte."
+
+#: src/Service/IntegrityChecker.php:184
+msgid "Every daily total must equal the sum of that day's events."
+msgstr "Ogni totale giornaliero deve essere uguale alla somma degli eventi di quel giorno."
+
+#: src/Service/IntegrityChecker.php:220
+msgid "Every customer must equal the sum of their orders."
+msgstr "Ogni cliente deve essere uguale alla somma dei suoi ordini."
+
+#: src/Service/IntegrityChecker.php:241
+msgid "Orders that count as a sale but have never been through the engine."
+msgstr "Ordini che contano come vendita ma non sono mai passati dal motore di calcolo."
+
+#: src/Service/IntegrityChecker.php:319
+msgid "Days whose totals are queued for recomputation. Normal shortly after an order."
+msgstr "Giorni i cui totali sono in coda per il ricalcolo. Normale poco dopo un ordine."
+
+#: src/Service/IntegrityChecker.php:344
+msgid "Orders missing a cost or otherwise incomplete: their profit is an upper bound."
+msgstr "Ordini a cui manca un costo o comunque incompleti: il loro profitto è una stima per eccesso."
+
+#: src/Service/IntegrityChecker.php:374
+msgid "Orders calculated by an earlier version of the formulas."
+msgstr "Ordini calcolati da una versione precedente delle formule."

@@ -1,0 +1,42 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.zip binary
+*.mo binary
+*.pot text
+*.po text
+
+# Testo della FSF, parola per parola. Niente qui lo riformatta.
+/LICENSE -text
+
+# Sotto questa riga non c'e' niente che appartenga al plugin distribuito.
+# Fino al 16/08/2026 non c'era nessuna di queste righe, e il pacchetto
+# spediva prove, documenti, script e file nascosti: wordpress.org rifiuta
+# i file nascosti in blocco, e il resto e' roba che il cliente non deve
+# nemmeno vedere.
+#
+# .gitkeep compreso: tengono aperte le cartelle vuote in git, e arrivano
+# anche dalle dipendenze, non solo da noi.
+.gitkeep export-ignore
+/.github export-ignore
+/.wordpress-org export-ignore
+/tests export-ignore
+/docs export-ignore
+/scripts export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.editorconfig export-ignore
+/phpcs.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/README.md export-ignore
+/CHANGELOG.md export-ignore
+
+# Composer non serve a chi installa: il plugin si carica da solo con
+# spl_autoload_register e non ha una sola dipendenza di runtime. Dove invece
+# il pacchetto porta un vendor/ — OxyDDT con dompdf — questi due file DEVONO
+# restare, altrimenti chi rivede il plugin non ha modo di sapere cosa c'e'
+# dentro quella cartella.
+/composer.json export-ignore
+/composer.lock export-ignore

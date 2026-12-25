@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<ruleset name="OxyProfit for WooCommerce">
+    <description>WordPress coding standards for this plugin.</description>
+
+    <file>src</file>
+    <file>oxyprofit-for-woocommerce.php</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="ps"/>
+
+    <rule ref="WordPress">
+        <!-- The Domain and Engine layers are framework-free PSR-4 classes, so
+             the WordPress one-class-per-lowercase-file convention does not
+             apply to them. Everything else in the standard is enforced. -->
+        <exclude name="WordPress.Files.FileName"/>
+    </rule>
+
+    <config name="minimum_wp_version" value="6.5"/>
+    <config name="testVersion" value="8.1-"/>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="oxyprofit-for-woocommerce"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- "oxyprofit" is the plugin's public prefix for database tables, capabilities,
+         hooks, options and the REST namespace. The specification's "wpi" is
+         three characters, which both this sniff and the wordpress.org plugin
+         guidelines reject as too short to be unique. -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="Oxysoft\OxyProfit"/>
+                <element value="oxyprofit"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!--
+        Domain and Engine contain no WordPress functions by design, which is what
+        makes them unit-testable without WordPress. esc_html() does not exist
+        there, and these exception messages are developer-facing strings that are
+        never echoed to a browser.
+    -->
+    <!--
+        This sniff compares a @param type against the PHP type hint and does not
+        understand PHPDoc generics, so it reports "list<ItemSnapshot>" against
+        "array" as a mismatch. The same check is done properly by PHPStan at
+        level 8, which is where array shapes are actually enforced here.
+    -->
+    <rule ref="Squiz.Commenting.FunctionComment.IncorrectTypeHint">
+        <severity>0</severity>
+    </rule>
+
+    <rule ref="WordPress.Security.EscapeOutput.ExceptionNotEscaped">
+        <exclude-pattern>src/Domain/*</exclude-pattern>
+        <exclude-pattern>src/Engine/*</exclude-pattern>
+    </rule>
+</ruleset>
