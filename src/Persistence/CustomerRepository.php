@@ -73,7 +73,7 @@ final class CustomerRepository {
 		$in        = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
 		$costs     = self::COST_SUM;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom tables, names from constants, every value bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom tables, names from constants, every value bound through prepare().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT customer_key,
@@ -149,7 +149,7 @@ final class CustomerRepository {
 		$orders = Tables::name( Tables::ORDER_PROFIT );
 		$in     = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, every value bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, every value bound through prepare().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT o.customer_key, o.advertising_cost_minor, o.order_id, o.order_date_local
@@ -195,7 +195,7 @@ final class CustomerRepository {
 		$customers = Tables::name( Tables::CUSTOMER );
 		$in        = implode( ',', array_fill( 0, count( $gone ), '%s' ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, every value bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, every value bound through prepare().
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$customers} WHERE customer_key IN ({$in})", $gone ) );
 	}
 
@@ -217,7 +217,7 @@ final class CustomerRepository {
 		$orders = Tables::name( Tables::ORDER_PROFIT );
 		$in     = implode( ',', array_fill( 0, count( $days ), '%s' ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, every value bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, every value bound through prepare().
 		$keys = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT DISTINCT customer_key FROM {$orders}
@@ -241,7 +241,7 @@ final class CustomerRepository {
 
 		$orders = Tables::name( Tables::ORDER_PROFIT );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, values bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, values bound through prepare().
 		$keys = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT DISTINCT customer_key FROM {$orders}
@@ -278,12 +278,12 @@ final class CustomerRepository {
 		$customers = Tables::name( Tables::CUSTOMER );
 		$erased    = CustomerKey::erased( $key )->value;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, values bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, values bound through prepare().
 		$moved = (int) $wpdb->query(
 			$wpdb->prepare( "UPDATE {$orders} SET customer_key = %s WHERE customer_key = %s", $erased, $key )
 		);
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, value bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, value bound through prepare().
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$customers} WHERE customer_key = %s", $key ) );
 
 		$this->rebuild( array( $erased ) );

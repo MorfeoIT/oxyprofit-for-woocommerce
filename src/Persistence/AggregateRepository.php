@@ -93,7 +93,7 @@ final class AggregateRepository {
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- See above.
 		$sql = $wpdb->prepare( "INSERT IGNORE INTO {$table} (date_local, marked_at) VALUES {$rows}", $values );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table with no core API; the statement above is prepared.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table with no core API; the statement above is prepared.
 		$wpdb->query( $sql );
 	}
 
@@ -108,7 +108,7 @@ final class AggregateRepository {
 
 		$table = Tables::name( Tables::DIRTY_DAYS );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, limit bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, limit bound through prepare().
 		$rows = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT date_local FROM {$table} ORDER BY date_local ASC LIMIT %d",
@@ -139,7 +139,7 @@ final class AggregateRepository {
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- See above.
 		$sql = $wpdb->prepare( "DELETE FROM {$table} WHERE date_local IN ({$placeholders})", $dates );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table with no core API; the statement above is prepared.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table with no core API; the statement above is prepared.
 		$wpdb->query( $sql );
 	}
 
@@ -153,7 +153,7 @@ final class AggregateRepository {
 
 		$table = Tables::name( Tables::DIRTY_DAYS );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table with no core API, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table with no core API, no input.
 		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
 	}
 
@@ -173,7 +173,7 @@ final class AggregateRepository {
 		$ledger = Tables::name( Tables::LEDGER );
 
 		// One row per event type present that day: eighteen at the very most.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, date bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, date bound through prepare().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT event_type, SUM(base_amount_minor) AS total
@@ -207,7 +207,7 @@ final class AggregateRepository {
 		// Orders and units are counted from the sale events alone: a refund is
 		// not a second order, and counting one would inflate the order count of
 		// any day that saw returns.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, date bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, date bound through prepare().
 		$counts = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT COUNT(DISTINCT order_id) AS orders, COALESCE(SUM(quantity),0) AS units
@@ -249,7 +249,7 @@ final class AggregateRepository {
 
 		$sums = $this->column_sums();
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, date bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, date bound through prepare().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT product_id, variation_id, COUNT(DISTINCT order_id) AS orders,
@@ -287,7 +287,7 @@ final class AggregateRepository {
 		$items = Tables::name( Tables::ITEM_PROFIT );
 		$sums  = $this->column_sums();
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, date bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, date bound through prepare().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT primary_category_id AS category_id, COUNT(DISTINCT order_id) AS orders,
@@ -321,7 +321,7 @@ final class AggregateRepository {
 
 		$ledger = Tables::name( Tables::LEDGER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table with no core API, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table with no core API, no input.
 		$rows = $wpdb->get_col( "SELECT DISTINCT event_date_local FROM {$ledger} ORDER BY event_date_local ASC" );
 
 		return is_array( $rows ) ? array_values( array_map( 'strval', $rows ) ) : array();
@@ -338,7 +338,7 @@ final class AggregateRepository {
 
 		$table = Tables::name( Tables::DAILY_TOTALS );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, date bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, date bound through prepare().
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE date_local = %s", $date ), ARRAY_A );
 
 		return is_array( $row ) ? $row : null;

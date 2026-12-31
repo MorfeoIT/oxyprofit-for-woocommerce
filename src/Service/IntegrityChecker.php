@@ -71,7 +71,7 @@ final class IntegrityChecker {
 		$orders = Tables::name( Tables::ORDER_PROFIT );
 		$ledger = Tables::name( Tables::LEDGER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom tables, names from constants, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom tables, names from constants, no input.
 		$rows = $wpdb->get_col(
 			"SELECT o.order_id
 			 FROM {$orders} o
@@ -117,7 +117,7 @@ final class IntegrityChecker {
 
 		// An order with no item rows at all is left out: a refund-only or
 		// shipping-only order is not a broken order.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom tables, names from constants, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom tables, names from constants, no input.
 		$rows = $wpdb->get_col(
 			"SELECT o.order_id
 			 FROM {$orders} o
@@ -159,7 +159,7 @@ final class IntegrityChecker {
 
 		// Days already queued for a rebuild are not failures: they are work in
 		// progress, and reporting them would cry wolf after every single order.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom tables, names from constants, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom tables, names from constants, no input.
 		$rows = $wpdb->get_col(
 			"SELECT e.event_date_local
 			 FROM (
@@ -196,7 +196,7 @@ final class IntegrityChecker {
 		$orders    = Tables::name( Tables::ORDER_PROFIT );
 		$customers = Tables::name( Tables::CUSTOMER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom tables, names from constants, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom tables, names from constants, no input.
 		$rows = $wpdb->get_col(
 			"SELECT c.customer_key
 			 FROM {$customers} c
@@ -287,7 +287,7 @@ final class IntegrityChecker {
 		$table = Tables::name( Tables::ORDER_PROFIT );
 		$in    = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Custom table, name from a constant, every id bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, every id bound through prepare().
 		$known = $wpdb->get_col( $wpdb->prepare( "SELECT order_id FROM {$table} WHERE order_id IN ({$in})", $ids ) );
 
 		$missing = array_values( array_diff( $ids, array_map( 'intval', is_array( $known ) ? $known : array() ) ) );
@@ -305,7 +305,7 @@ final class IntegrityChecker {
 
 		$dirty = Tables::name( Tables::DIRTY_DAYS );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, no input.
 		$rows = $wpdb->get_col( "SELECT date_local FROM {$dirty} ORDER BY date_local ASC" );
 
 		$found = is_array( $rows ) ? $rows : array();
@@ -330,7 +330,7 @@ final class IntegrityChecker {
 
 		$orders = Tables::name( Tables::ORDER_PROFIT );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, no input.
 		$rows = $wpdb->get_col( "SELECT order_id FROM {$orders} WHERE flags <> '' ORDER BY order_date_local DESC" );
 
 		$found = is_array( $rows ) ? $rows : array();
@@ -355,7 +355,7 @@ final class IntegrityChecker {
 
 		$orders = Tables::name( Tables::ORDER_PROFIT );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table, name from a constant, the version bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, the version bound through prepare().
 		$rows = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT order_id FROM {$orders} WHERE calculation_version < %d",

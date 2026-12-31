@@ -140,7 +140,7 @@ final class OrderProfitRepository {
 
 		$table = Tables::name( Tables::ORDER_PROFIT );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, name from a constant, order id bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, order id bound through prepare().
 		$stored = (string) $wpdb->get_var(
 			$wpdb->prepare( "SELECT customer_key FROM {$table} WHERE order_id = %d", $order_id )
 		);
@@ -161,7 +161,7 @@ final class OrderProfitRepository {
 
 		$table = Tables::name( Tables::ORDER_PROFIT );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, order id bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, table name from a constant, order id bound through prepare().
 		$row = $wpdb->get_row(
 			$wpdb->prepare( "SELECT * FROM {$table} WHERE order_id = %d", $order_id ),
 			ARRAY_A
@@ -214,7 +214,7 @@ final class OrderProfitRepository {
 
 		$table = Tables::name( Tables::ORDER_PROFIT );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, every value bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, table name from a constant, every value bound through prepare().
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT order_id FROM {$table} WHERE order_date_local >= %s AND order_id > %d ORDER BY order_id ASC LIMIT %d",
@@ -254,13 +254,13 @@ final class OrderProfitRepository {
 		$items  = Tables::name( Tables::ITEM_PROFIT );
 		$ledger = Tables::name( Tables::LEDGER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, order id bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, table name from a constant, order id bound through prepare().
 		$day = (string) $wpdb->get_var(
 			$wpdb->prepare( "SELECT order_date_local FROM {$profit} WHERE order_id = %d", $order_id )
 		);
 
 		foreach ( array( $profit, $items, $ledger ) as $table ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, order id bound through prepare().
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, table name from a constant, order id bound through prepare().
 			$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE order_id = %d", $order_id ) );
 		}
 

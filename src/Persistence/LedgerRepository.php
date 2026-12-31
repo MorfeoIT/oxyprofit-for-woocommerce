@@ -150,7 +150,7 @@ final class LedgerRepository {
 
 			$sql = "INSERT IGNORE INTO {$table} ({$column_list}) VALUES " . implode( ',', $placeholders );
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The ledger is a custom table with no core API; every value is bound through prepare() and only the table name, which comes from a constant, is interpolated.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The ledger is a custom table with no core API; every value is bound through prepare() and only the table name, which comes from a constant, is interpolated.
 			$result = $wpdb->query( $wpdb->prepare( $sql, $values ) );
 
 			if ( false === $result ) {
@@ -301,7 +301,7 @@ final class LedgerRepository {
 
 		$table = Tables::name( Tables::LEDGER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, name from a constant, order id bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, name from a constant, order id bound through prepare().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare( "SELECT * FROM {$table} WHERE order_id = %d ORDER BY id ASC", $order_id ),
 			ARRAY_A
@@ -448,7 +448,7 @@ final class LedgerRepository {
 
 		$table = Tables::name( Tables::LEDGER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, order id bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, table name from a constant, order id bound through prepare().
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT id, event_key, event_type, order_item_id, product_id, variation_id,
@@ -487,7 +487,7 @@ final class LedgerRepository {
 
 		$table = Tables::name( Tables::LEDGER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, order id bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, table name from a constant, order id bound through prepare().
 		$total = $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COALESCE(SUM(base_amount_minor), 0) FROM {$table} WHERE order_id = %d",
@@ -512,7 +512,7 @@ final class LedgerRepository {
 
 		$table = Tables::name( Tables::LEDGER );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table, table name from a constant, key bound through prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table, table name from a constant, key bound through prepare().
 		$found = $wpdb->get_var(
 			$wpdb->prepare( "SELECT 1 FROM {$table} WHERE event_key = %s LIMIT 1", $event_key )
 		);

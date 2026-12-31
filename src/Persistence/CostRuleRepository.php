@@ -83,7 +83,7 @@ final class CostRuleRepository {
 
 		$table = Tables::name( Tables::COST_RULES );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Custom table with no core API; the table name comes from a constant and the query takes no input.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table with no core API; the table name comes from a constant and the query takes no input.
 		$rows = $wpdb->get_results(
 			"SELECT id, rule_type, label, percentage_bp, fixed_minor, currency, fee_base,
 				conditions, priority, stackable, enabled

@@ -72,6 +72,7 @@ final class Migrator {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.SchemaChange
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from Tables::name(), which is $wpdb->prefix plus a class constant, and these statements take no input.
 
 		// Version 3 rekeys the customer table on the customer key rather than the
 		// user id, because WooCommerce files every guest order under user 0 and a
@@ -120,6 +121,7 @@ final class Migrator {
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.NoCaching
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.SchemaChange
 		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:enable PluginCheck.Security.DirectDB.UnescapedDBParameter
 	}
 
 	/**
