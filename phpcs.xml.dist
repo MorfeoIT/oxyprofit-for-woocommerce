@@ -4,6 +4,7 @@
 
     <file>src</file>
     <file>oxyprofit-for-woocommerce.php</file>
+    <file>self-update.php</file>
 
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>*/node_modules/*</exclude-pattern>

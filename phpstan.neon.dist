@@ -3,6 +3,7 @@ parameters:
     paths:
         - src
         - oxyprofit-for-woocommerce.php
+        - self-update.php
     bootstrapFiles:
         - tests/phpstan-bootstrap.php
     scanFiles:

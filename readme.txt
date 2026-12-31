@@ -2,9 +2,9 @@
 Contributors: oxysoft
 Tags: woocommerce, profit, cost of goods, margin, cogs
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,7 +128,9 @@ calls it that.
 = Does it phone home? =
 
 No. No order, customer or financial data leaves the site. There is no telemetry and no
-external calculation service.
+external calculation service. The one request the plugin makes is to oxywp.com, to ask
+whether a newer version exists — see "External services" below, which also says how to
+switch it off.
 
 = What about my customers' personal data? =
 
@@ -152,7 +154,21 @@ spreadsheet.
 5. The profit breakdown on the WooCommerce order screen, next to the order itself.
 6. Fees and shipping: what each payment method charges and what the courier costs, as rules.
 
+== External services ==
+
+This plugin is not in the WordPress.org directory, so it asks the site it is distributed from, oxywp.com, whether a newer version exists.
+
+* What is requested: one small file, https://oxywp.com/downloads/oxyprofit-for-woocommerce.json, when WordPress checks for updates (about twice a day) and when you open the Updates screen. When you choose to update, the new package is downloaded from the same site and compared with its published checksum before it is installed.
+* What is sent: the plugin's name and version, in the User-Agent of the request. Nothing about your site: no address, no email, no usage data. As with any request, the server sees the IP address it comes from.
+* How to switch it off: add `define( 'OXYWP_DISABLE_UPDATE_CHECKS', true );` to wp-config.php. The plugin then asks nothing at all, and new versions are installed by hand.
+
+oxywp.com is run by Oxysoft. Privacy policy: https://oxywp.com/privacy.html
+
 == Changelog ==
+
+= 0.2.2 =
+* Updates arrive on their own. This plugin is not in the WordPress.org directory, so until now a site was never told that a new version existed: from this one on WordPress shows it on the Plugins screen like any other update, and the package is checked against its published checksum before it is installed. "External services" below says exactly what is asked and how to switch it off.
+* Tested with WordPress 7.2 and WooCommerce 11.4.
 
 = 0.2.1 =
 * New screen, Costs → Fees and shipping: what each payment method charges and what shipping really costs you, as a percentage, a fixed amount, or both. The calculation was already there, but there was no way to enter the rules.
@@ -182,7 +198,7 @@ spreadsheet.
 * Separate capabilities for seeing profit and seeing costs, honoured in the reports, the exports and the API.
 * Read-only REST API.
 * A health screen where the plugin checks its own figures: every order equals the sum of its own events, every day equals the sum of that day's.
-* HPOS ready. No external calls: your costs stay in your own database.
+* HPOS ready. Nothing is calculated elsewhere: your costs stay in your own database.
 
 == Upgrade Notice ==
 

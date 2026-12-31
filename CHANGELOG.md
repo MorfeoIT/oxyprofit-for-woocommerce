@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- **`self-update.php`: updates from oxywp.com.** The `Update URI` header hands the question to `update_plugins_oxywp.com`, and takes the plugin out of what WordPress asks WordPress.org. The file is generated from the family template (sito-oxysoft, `strumenti/aggiornatore-plugin/`): edit the template, never the copy. A build for the directory leaves the file and the header out.
+- The readme says what that request is ("External services") and no longer says the
+  plugin makes no external calls.
+- Tested up to WordPress 7.2, WooCommerce 11.4.
+
 ## 0.2.1
 
 - **Fees and shipping have a screen** (Costs → Fees and shipping). The engine had been

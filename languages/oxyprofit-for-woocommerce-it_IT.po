@@ -1209,3 +1209,11 @@ msgstr "Ordini a cui manca un costo o comunque incompleti: il loro profitto è u
 #: src/Service/IntegrityChecker.php:374
 msgid "Orders calculated by an earlier version of the formulas."
 msgstr "Ordini calcolati da una versione precedente delle formule."
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr "Non è stato possibile confrontare l’aggiornamento con l’impronta pubblicata, quindi non è stato installato. Riprova più tardi."
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
+msgstr "Il pacchetto dell’aggiornamento non corrisponde all’impronta pubblicata, quindi non è stato installato. Riprova più tardi; se succede ancora, scarica il plugin da oxywp.com."

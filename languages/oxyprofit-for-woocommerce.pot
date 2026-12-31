@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OxyProfit – Real Profit for WooCommerce 0.2.1\n"
+"Project-Id-Version: OxyProfit – Real Profit for WooCommerce 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oxyprofit-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1208,4 +1208,12 @@ msgstr ""
 
 #: src/Service/IntegrityChecker.php:374
 msgid "Orders calculated by an earlier version of the formulas."
+msgstr ""
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr ""
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
 msgstr ""

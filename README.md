@@ -33,8 +33,10 @@ everything else:
    changes what an order earned last March. Costs are snapshotted when the sale is
    recognised.
 3. **Nothing leaves the site.** No telemetry, no external calculation service, no
-   financial data sent anywhere. Any future integration will be opt-in and separately
-   disableable.
+   financial data sent anywhere. The one request the plugin makes is the update check
+   against oxywp.com, which carries the plugin's name and version and nothing else, and
+   can be switched off with `OXYWP_DISABLE_UPDATE_CHECKS`. Any future integration will
+   be opt-in and separately disableable.
 
 It is a profitability analysis tool. It is not accounting software, it does not
 compute taxes, and it does not replace an accountant or an ERP.

@@ -2,8 +2,9 @@
 /**
  * Plugin Name:       OxyProfit – Real Profit for WooCommerce
  * Plugin URI:        https://oxywp.com/plugins/oxyprofit-for-woocommerce/
+ * Update URI:        https://oxywp.com/plugins/oxyprofit-for-woocommerce/
  * Description:       Know your real profit before you sell. Cost of goods, fees, shipping and refunds turned into a reproducible profit figure for every order, product and category.
- * Version:           0.2.1
+ * Version:           0.2.2
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -14,7 +15,7 @@
  * Text Domain:       oxyprofit-for-woocommerce
  * Domain Path:       /languages
  * WC requires at least: 9.0
- * WC tested up to:   11.0
+ * WC tested up to:   11.4
  *
  * @package Oxysoft\OxyProfit
  */
@@ -27,7 +28,17 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '0.2.1';
+// Updates come from the product site, because this plugin is not in the
+// WordPress.org directory. The file is left out of a build made for the
+// directory, where updating from anywhere else is not allowed. It is loaded
+// before everything else and whatever the requirements below say: a site
+// this version cannot run on is exactly the one that needs the next.
+if ( is_readable( __DIR__ . '/self-update.php' ) ) {
+	require_once __DIR__ . '/self-update.php';
+	SelfUpdate\register();
+}
+
+const VERSION     = '0.2.2';
 const PLUGIN_FILE = __FILE__;
 const MIN_PHP     = '8.1';
 const MIN_WC      = '9.0';

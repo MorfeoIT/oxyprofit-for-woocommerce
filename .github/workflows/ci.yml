@@ -85,7 +85,7 @@ jobs:
 
           cd "${RUNNER_TEMP}/oxyprofit-for-woocommerce"
 
-          for f in oxyprofit-for-woocommerce.php readme.txt src; do
+          for f in oxyprofit-for-woocommerce.php self-update.php readme.txt src; do
             if [ ! -e "$f" ]; then
               echo "manca dal pacchetto: $f" >&2
               exit 1
