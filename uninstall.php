@@ -97,15 +97,15 @@ global $wpdb;
 if ( is_multisite() ) {
 	// Each site keeps its own tables, its own settings and its own answer to the
 	// question of whether the data should go.
-	$sites = get_sites(
+	$oxyprofit_sites = get_sites(
 		array(
 			'fields' => 'ids',
 			'number' => 0,
 		)
 	);
 
-	foreach ( (array) $sites as $site_id ) {
-		switch_to_blog( (int) $site_id );
+	foreach ( (array) $oxyprofit_sites as $oxyprofit_site_id ) {
+		switch_to_blog( (int) $oxyprofit_site_id );
 		oxyprofit_uninstall_site( $wpdb );
 		restore_current_blog();
 	}

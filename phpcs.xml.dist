@@ -43,13 +43,6 @@
             </property>
         </properties>
     </rule>
-
-    <!--
-        Domain and Engine contain no WordPress functions by design, which is what
-        makes them unit-testable without WordPress. esc_html() does not exist
-        there, and these exception messages are developer-facing strings that are
-        never echoed to a browser.
-    -->
     <!--
         This sniff compares a @param type against the PHP type hint and does not
         understand PHPDoc generics, so it reports "list<ItemSnapshot>" against
@@ -60,8 +53,10 @@
         <severity>0</severity>
     </rule>
 
-    <rule ref="WordPress.Security.EscapeOutput.ExceptionNotEscaped">
-        <exclude-pattern>src/Domain/*</exclude-pattern>
-        <exclude-pattern>src/Engine/*</exclude-pattern>
-    </rule>
+    <!--
+        No exclusion here for ExceptionNotEscaped in src/Domain: Plugin Check does
+        not read this file, so an exclusion would only hide what WordPress.org
+        reports. The files that need it say so themselves, with a phpcs:disable
+        and the reason.
+    -->
 </ruleset>

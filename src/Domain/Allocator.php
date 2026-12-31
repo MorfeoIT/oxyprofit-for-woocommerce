@@ -11,6 +11,8 @@ namespace Oxysoft\OxyProfit\Domain;
 
 use InvalidArgumentException;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- The domain is framework-free: esc_html() does not exist here. These messages are for developers, and the one place that shows one to a user, the cost import report, escapes it on output.
+
 /**
  * Splits an amount across weighted buckets without losing or inventing a cent.
  *
