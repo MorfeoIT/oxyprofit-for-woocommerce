@@ -8,6 +8,19 @@
  * in the four values below. Change the original and run the generator, or the
  * seven copies drift apart without anybody noticing.
  *
+ * How it works, what it sends and how to switch it off are written below the
+ * guard: a tool that looks for the guard reads only the first lines of a file.
+ *
+ * @package Oxysoft\OxyProfit
+ */
+
+declare(strict_types=1);
+
+namespace Oxysoft\OxyProfit\SelfUpdate;
+
+defined( 'ABSPATH' ) || exit;
+
+/*
  * ## What it does
  *
  * WordPress asks WordPress.org whether the installed plugins have a newer
@@ -50,15 +63,7 @@
  * The directory does not allow a plugin to update from anywhere else. The
  * build for the directory leaves this file and the `Update URI` header out;
  * the main file loads it only when it is there.
- *
- * @package Oxysoft\OxyProfit
  */
-
-declare(strict_types=1);
-
-namespace Oxysoft\OxyProfit\SelfUpdate;
-
-defined( 'ABSPATH' ) || exit;
 
 /**
  * The plugin's directory name, and the name of its package on the product site.
