@@ -94,6 +94,15 @@ const KEEP = 43200;
 const KEEP_FAILURE = 3600;
 
 /**
+ * The most a manifest may weigh: 256 KB.
+ *
+ * A real one is two or three. The ceiling is there so that a server answering
+ * with something else, however large, cannot make a site run out of memory
+ * while it checks for updates.
+ */
+const MAX_BYTES = 262144;
+
+/**
  * Hook up.
  *
  * @return void
@@ -195,11 +204,15 @@ function fetch( string $url ): ?array {
 	$response = wp_remote_get(
 		$url,
 		array(
-			'timeout'    => 10,
+			'timeout'             => 10,
+			// No more than a manifest can be. What is cut off is no longer JSON,
+			// and reads as no answer.
+			'limit_response_size' => MAX_BYTES,
+			'redirection'         => 3,
 			// WordPress's own User-Agent carries the site's address. This
 			// request has no reason to say which site is asking.
-			'user-agent' => 'OxyWP-Updater/1 (' . SLUG . '/' . installed_version() . ')',
-			'headers'    => array( 'Accept' => 'application/json' ),
+			'user-agent'          => 'OxyWP-Updater/1 (' . SLUG . '/' . installed_version() . ')',
+			'headers'             => array( 'Accept' => 'application/json' ),
 		)
 	);
 
