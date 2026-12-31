@@ -200,6 +200,19 @@ function manifest( bool $fresh = false ): ?array {
 }
 
 /**
+ * How this plugin signs what it asks the product site.
+ *
+ * WordPress's own User-Agent carries the site's address. Neither the question
+ * "is there a newer version" nor the download of the package has any reason to
+ * say which site is asking: the plugin's name and its version are enough.
+ *
+ * @return string
+ */
+function user_agent(): string {
+	return 'OxyWP-Updater/1 (' . SLUG . '/' . installed_version() . ')';
+}
+
+/**
  * Ask the product site.
  *
  * @param string $url The address of the manifest.
@@ -214,9 +227,7 @@ function fetch( string $url ): ?array {
 			// and reads as no answer.
 			'limit_response_size' => MAX_BYTES,
 			'redirection'         => 3,
-			// WordPress's own User-Agent carries the site's address. This
-			// request has no reason to say which site is asking.
-			'user-agent'          => 'OxyWP-Updater/1 (' . SLUG . '/' . installed_version() . ')',
+			'user-agent'          => user_agent(),
 			'headers'             => array( 'Accept' => 'application/json' ),
 		)
 	);
@@ -398,7 +409,23 @@ function download( $reply, $package, $upgrader = null, $hook_extra = array() ) {
 		);
 	}
 
-	$file = download_url( $new['package'], 300 );
+	// download_url() takes no arguments of its own, and WordPress would sign the
+	// request with the site's address. The header is replaced for this one
+	// address, and the filter is gone as soon as the download returns.
+	$package = $new['package'];
+	$quiet   = static function ( array $args, string $url ) use ( $package ): array {
+		if ( $url === $package ) {
+			$args['user-agent'] = user_agent();
+		}
+
+		return $args;
+	};
+
+	add_filter( 'http_request_args', $quiet, 10, 2 );
+
+	$file = download_url( $package, 300 );
+
+	remove_filter( 'http_request_args', $quiet, 10 );
 
 	if ( is_wp_error( $file ) ) {
 		return $file;
